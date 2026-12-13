@@ -12,3 +12,5 @@ export type {
   TransitionCheckResult,
   TransitionRule,
 } from "./lifecycle/transitions.js";
+export { buildAmendmentName, formatSeriesName, parseNamingPattern } from "./naming/pattern.js";
+export type { NamingPatternContext, ParsedNamingPattern } from "./naming/pattern.js";

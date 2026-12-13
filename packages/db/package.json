@@ -17,6 +17,7 @@
     "db:seed:dev": "pnpm build && node dist-seed/seed/dev-cli.js"
   },
   "dependencies": {
+    "@lass/core": "workspace:*",
     "drizzle-orm": "^0.41.0",
     "pg": "^8.14.1"
   },
