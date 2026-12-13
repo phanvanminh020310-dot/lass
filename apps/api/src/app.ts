@@ -1,5 +1,12 @@
+import fastifySwagger from "@fastify/swagger";
 import Fastify, { type FastifyInstance, type FastifyRequest } from "fastify";
-import { ZodError } from "zod";
+import {
+  jsonSchemaTransform,
+  serializerCompiler,
+  validatorCompiler,
+  type ZodTypeProvider,
+} from "fastify-type-provider-zod";
+import { z, ZodError } from "zod";
 import { companies, inTenantTransaction, type LassDatabase } from "@lass/db";
 import { extractBearerToken, verifyAuthToken, type AuthContext } from "./auth.js";
 import { AppError, err, formatZodFields, ok } from "./errors.js";
@@ -16,8 +23,30 @@ export interface BuildAppOptions {
   readonly logger?: boolean;
 }
 
+const healthResponseSchema = z.object({
+  ok: z.literal(true),
+  data: z.object({
+    status: z.literal("ok"),
+    timestamp: z.string(),
+  }),
+});
+
 export async function buildApp(options: BuildAppOptions): Promise<FastifyInstance> {
   const app = Fastify({ logger: options.logger ?? false });
+
+  app.setValidatorCompiler(validatorCompiler);
+  app.setSerializerCompiler(serializerCompiler);
+
+  await app.register(fastifySwagger, {
+    openapi: {
+      openapi: "3.1.0",
+      info: {
+        title: "Lass ERP API",
+        version: "0.1.0",
+      },
+    },
+    transform: jsonSchemaTransform,
+  });
 
   app.setNotFoundHandler((_req, reply) => {
     return reply.status(404).send(err("NOT_FOUND", "Không tìm thấy tài nguyên yêu cầu."));
@@ -32,6 +61,14 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
         .status(400)
         .send(err("VALIDATION", "Dữ liệu đầu vào không hợp lệ.", formatZodFields(error)));
     }
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "validation" in error &&
+      Array.isArray((error as { validation?: unknown }).validation)
+    ) {
+      return reply.status(400).send(err("VALIDATION", "Dữ liệu đầu vào không hợp lệ."));
+    }
     app.log.error({ err: error }, "Unhandled API error");
     return reply.status(500).send(err("INTERNAL", "Đã xảy ra lỗi hệ thống nội bộ."));
   });
@@ -41,21 +78,33 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     request.auth = await verifyAuthToken(token, options.jwtSecret);
   }
 
-  app.get("/health", () => {
-    return ok({
-      status: "ok",
-      timestamp: new Date().toISOString(),
-    });
-  });
+  const typed = app.withTypeProvider<ZodTypeProvider>();
 
-  app.get("/api/v1/me", { preHandler: requireAuth }, (request) => {
+  typed.get("/openapi.json", { schema: { hide: true } }, () => app.swagger());
+
+  typed.get(
+    "/health",
+    {
+      schema: {
+        response: { 200: healthResponseSchema },
+      },
+    },
+    () => {
+      return ok({
+        status: "ok" as const,
+        timestamp: new Date().toISOString(),
+      });
+    },
+  );
+
+  typed.get("/api/v1/me", { preHandler: requireAuth }, (request) => {
     if (!request.auth) {
       throw new AppError("UNAUTHORIZED", "Phiên đăng nhập không hợp lệ.");
     }
     return ok(request.auth);
   });
 
-  app.get("/api/v1/companies", { preHandler: requireAuth }, async (request) => {
+  typed.get("/api/v1/companies", { preHandler: requireAuth }, async (request) => {
     if (!request.auth) {
       throw new AppError("UNAUTHORIZED", "Phiên đăng nhập không hợp lệ.");
     }

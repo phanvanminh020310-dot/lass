@@ -20,3 +20,8 @@ Ghi nhận các Architecture Decision Records (ADR) phát sinh trong quá trình
 - **Bối cảnh:** AGENTS.md §2 yêu cầu `packages/ui` dùng `shadcn/ui (new-york, zinc)` + Tailwind + `lucide-react` cùng Next.js 15.
 - **Quyết định:** Cài các peer/core helper chuẩn của shadcn/ui (`@radix-ui/react-slot`, `class-variance-authority`, `clsx`, `tailwind-merge`) trong `packages/ui` và `tailwindcss@3.4` + `postcss` + `autoprefixer` trong `apps/web`.
 - **Hệ quả:** Tương thích ổn định giữa monorepo workspace `packages/ui` và Next.js 15 App Router.
+
+## ADR-004: Sinh OpenAPI 3.1 từ Zod trong Fastify 5 (M0-X1)
+- **Bối cảnh:** AGENTS.md §2 yêu cầu `apps/api` dùng `Fastify 5 + Zod (REST, OpenAPI sinh từ Zod)`.
+- **Quyết định:** Dùng `@fastify/swagger` + `fastify-type-provider-zod` để biên dịch trực tiếp Zod route schema sang OpenAPI 3.1 JSON tại `GET /openapi.json`.
+- **Hệ quả:** Route validation và tài liệu OpenAPI dùng chung 1 nguồn sự thật (Zod schema), không lệch nhau.
