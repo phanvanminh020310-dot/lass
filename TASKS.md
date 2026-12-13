@@ -63,15 +63,15 @@ Parity checklist M3: opening entry, multi-currency JE, finance book, budget (P2)
 [TODO] M3-X2 | [P2] Finance Book & Budget kiểm soát ngân sách theo Cost Center | M3-T07 | §4.5 | cảnh báo/chặn vượt ngân sách khi postGL
 
 ## M4: Thuế, hóa đơn bán/mua
-M4-T01 | Tax engine thuần (§4.6) | M0 | §4.6 | T-TAX-1, T-TAX-2 đúng đến từng xu; property: độc lập thứ tự dòng hàng
-M4-T02 | Tax template + Item Tax + withholding (cấu hình) | T01 | | chọn template tự điền dòng thuế
-M4-T03 | Item, UoM + conversion, Item Group (ltree), Price List, Item Price | M1 | | chuyển đổi UoM chính xác; giá theo price list + ngày hiệu lực
-M4-T04 | Customer, Supplier, Address, Contact | M1 | |
-M4-T05 | Sales Invoice DocType + controller (gọi tax engine, server tính totals) | T01,T03,T04,M3 | | submit sinh GL: Dr Receivable / Cr Revenue / Cr Tax = 289.83 theo T-TAX-1
-M4-T06 | Purchase Invoice tương tự + GL phía mua | T05 | | GL cân; thuế đầu vào hạch toán đúng
-M4-T07 | Credit/Debit note (return) | T05,T06 | | trả hàng đảo đúng, outstanding giảm
-M4-T08 | Pricing Rule engine deterministic + explain | T03 | | test ưu tiên, xung đột, trả về lý do áp dụng
-M4-T09 | UI: Sales/Purchase Invoice form + list kiểu Linear | M2,T05,T06 | §5 | E2E: tạo hóa đơn nhiều dòng, xem thuế từ server, ghi sổ
+[DOING] M4-T01 | Tax engine thuần (§4.6) | M0 | §4.6 | T-TAX-1, T-TAX-2 đúng đến từng xu; property: độc lập thứ tự dòng hàng
+[TODO] M4-T02 | Tax template + Item Tax + withholding (cấu hình) | T01 | | chọn template tự điền dòng thuế
+[TODO] M4-T03 | Item, UoM + conversion, Item Group (ltree), Price List, Item Price | M1 | | chuyển đổi UoM chính xác; giá theo price list + ngày hiệu lực
+[TODO] M4-T04 | Customer, Supplier, Address, Contact | M1 | |
+[TODO] M4-T05 | Sales Invoice DocType + controller (gọi tax engine, server tính totals) | T01,T03,T04,M3 | | submit sinh GL: Dr Receivable / Cr Revenue / Cr Tax = 289.83 theo T-TAX-1
+[TODO] M4-T06 | Purchase Invoice tương tự + GL phía mua | T05 | | GL cân; thuế đầu vào hạch toán đúng
+[TODO] M4-T07 | Credit/Debit note (return) | T05,T06 | | trả hàng đảo đúng, outstanding giảm
+[TODO] M4-T08 | Pricing Rule engine deterministic + explain | T03 | | test ưu tiên, xung đột, trả về lý do áp dụng
+[TODO] M4-T09 | UI: Sales/Purchase Invoice form + list kiểu Linear | M2,T05,T06 | §5 | E2E: tạo hóa đơn nhiều dòng, xem thuế từ server, ghi sổ
 Parity checklist M4: payment terms, discount (line/total), deferred revenue (P2), dunning (P2), e-invoice hook.
 
 ## M5: Thanh toán

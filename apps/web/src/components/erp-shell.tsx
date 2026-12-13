@@ -80,6 +80,13 @@ export function ErpShell({
         group: "Nghiệp vụ",
       },
       {
+        id: "invoicing",
+        label: "Hóa đơn & Thuế",
+        href: "/invoicing",
+        icon: <FileText className="h-4 w-4" />,
+        group: "Kế toán",
+      },
+      {
         id: "coa",
         label: "Hệ thống tài khoản",
         href: "/accounting/coa",

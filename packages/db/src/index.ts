@@ -25,6 +25,9 @@ export type {
   TrialBalanceLine,
   TrialBalanceReport,
 } from "./accounting/reports.js";
+export { convertUomQty, lookupItemPrice } from "./invoicing/catalog.js";
+export { cancelInvoice, createInvoice, submitInvoice } from "./invoicing/invoice-service.js";
+export type { CreateInvoiceLineInput, CreateInvoiceParams } from "./invoicing/invoice-service.js";
 export { assertValidTenantId, createDb, inTenantTransaction, withTenant } from "./client.js";
 export type { LassDatabase, LassTransaction } from "./client.js";
 export { recordAuditLog } from "./kernel/audit.js";

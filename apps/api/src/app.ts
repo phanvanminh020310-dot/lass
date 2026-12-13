@@ -18,6 +18,7 @@ import { registerMetaAndLinkRoutes } from "./kernel/meta-link-routes.js";
 import { registerTimelineRoutes } from "./kernel/timeline-routes.js";
 import { registerWorkflowInboxRoutes } from "./kernel/workflow-routes.js";
 import { registerAccountingRoutes } from "./modules/accounting/routes.js";
+import { registerInvoicingRoutes } from "./modules/invoicing/routes.js";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -134,6 +135,7 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   registerTimelineRoutes(app, options.db, requireAuth);
   registerWorkflowInboxRoutes(app, options.db, requireAuth);
   registerAccountingRoutes(app, options.db, requireAuth);
+  registerInvoicingRoutes(app, options.db, requireAuth);
 
   return app;
 }

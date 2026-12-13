@@ -49,6 +49,23 @@ export type {
   RolePermissionRule,
   UserPermissionConstraint,
 } from "./permissions/evaluate.js";
+export { evaluatePricingRules } from "./pricing/rules.js";
+export type {
+  PricingContext,
+  PricingEvaluationResult,
+  PricingRuleDef,
+  PricingRuleExplanation,
+} from "./pricing/rules.js";
+export { calculateInvoiceTaxes } from "./tax/engine.js";
+export type {
+  ComputedTaxItem,
+  ComputedTaxRow,
+  TaxCalculationInput,
+  TaxCalculationResult,
+  TaxChargeType,
+  TaxItemInput,
+  TaxRowInput,
+} from "./tax/engine.js";
 export { evaluateWorkflowTransition, getAvailableWorkflowActions } from "./workflow/machine.js";
 export type {
   WorkflowDefinition,
