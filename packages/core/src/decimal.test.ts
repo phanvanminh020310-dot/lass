@@ -16,17 +16,22 @@ describe("MoneyDecimal (P3 & §4.6 rounding)", () => {
     expect(toDecimalString(a.plus(b), 2)).toBe("0.30");
   });
 
-  it("preserves additive commutativity across random decimal strings", () => {
+  it("preserves additive commutativity and roundHalfUp idempotence across 1000 random samples", () => {
     fc.assert(
       fc.property(
         fc.integer({ min: -1_000_000, max: 1_000_000 }),
         fc.integer({ min: -1_000_000, max: 1_000_000 }),
-        (x, y) => {
-          const dx = new MoneyDecimal(x).div(100);
-          const dy = new MoneyDecimal(y).div(100);
+        fc.integer({ min: 0, max: 4 }),
+        (x, y, scale) => {
+          const dx = new MoneyDecimal(x).div(1000);
+          const dy = new MoneyDecimal(y).div(1000);
           expect(dx.plus(dy).eq(dy.plus(dx))).toBe(true);
+          const r1 = roundHalfUp(dx, scale);
+          const r2 = roundHalfUp(r1, scale);
+          expect(r1.eq(r2)).toBe(true);
         },
       ),
+      { numRuns: 1000 },
     );
   });
 });
