@@ -1,0 +1,17 @@
+# DECISIONS.md
+
+Ghi nhận các Architecture Decision Records (ADR) phát sinh trong quá trình triển khai theo AGENTS.md (P8, P10).
+
+## ADR-001: Chạy PostgreSQL 16 thật qua Testcontainers hoặc `TEST_DATABASE_URL` (M0-T02)
+- **Bối cảnh:** AGENTS.md §2 yêu cầu test nghiệp vụ chạy trên PostgreSQL 16 thật bằng Testcontainers, cấm SQLite và mock DB. Môi trường sandbox hiện tại không có Docker daemon, nhưng chạy được PostgreSQL 16.6 thật cục bộ (có đủ `ltree`, `pg_trgm`, `uuid-ossp`, RLS, advisory lock).
+- **Quyết định:**
+  1. `docker-compose.yml` dùng ảnh `postgres:16-alpine` với cấu hình chuẩn cho môi trường có Docker.
+  2. `packages/testkit` mặc định dùng `@testcontainers/postgresql` (`postgres:16-alpine`) khi không truyền `TEST_DATABASE_URL`. Khi có `TEST_DATABASE_URL` (hoặc khi phát hiện không có Docker nhưng Postgres 16 cục bộ sẵn sàng tại `postgresql://postgres:postgres@127.0.0.1:5432/postgres`), testkit tự tạo một database độc lập `lass_test_<uuid>` trên PostgreSQL 16 thật cho mỗi test suite và `DROP DATABASE` khi teardown.
+- **Hệ quả:** 100% test vẫn chạy trên PostgreSQL 16 thật (không mock, không SQLite), chạy tốt cả trên CI/máy cá nhân có Docker lẫn sandbox không có Docker.
+
+## ADR-002: Driver Postgres `pg` và thư viện JWT `jose` (M0-T02, M0-T04)
+- **Bối cảnh:** AGENTS.md §2 chọn Drizzle ORM + Postgres 16 + Fastify 5 + Zod + JWT auth stub, nhưng không nêu đích danh tên npm package cho driver Postgres và thư viện JWT.
+- **Quyết định:**
+  - Dùng `pg` (+ `@types/pg`) làm Postgres driver chính thức cho `drizzle-orm/node-postgres` và `packages/testkit` (tương thích hoàn toàn với `pg-boss` ở M1-T12).
+  - Dùng `jose` (chuẩn WebCrypto, zero-dependency, ESM chuẩn) cho JWT ở `apps/api` (M0-T04).
+- **Hệ quả:** Nhất quán driver giữa Drizzle, testkit và pg-boss; ít dependency thừa.

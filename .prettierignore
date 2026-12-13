@@ -1,0 +1,13 @@
+node_modules
+dist
+.next
+.turbo
+pnpm-lock.yaml
+coverage
+playwright-report
+test-results
+AGENTS.md
+TASKS.md
+STATE.md
+DECISIONS.md
+README.md

@@ -3,13 +3,13 @@ Trạng thái: TODO | DOING | DONE | BLOCKED. Mỗi task ≤6 file. "Spec" trỏ
 Định dạng: ID | tiêu đề | phụ thuộc | spec | acceptance (kiểm tra được bằng máy)
 
 ## M0: Nền tảng repo
-M0-T01 | Scaffold monorepo pnpm+Turbo, TS strict, ESLint, Prettier, Vitest, scripts `verify` | - | §2 | `pnpm verify` xanh trên repo trống
-M0-T02 | docker-compose Postgres16 + Testcontainers helper trong packages/testkit | T01 | §2 | test mẫu kết nối DB thật và chạy migration rỗng
-M0-T03 | Drizzle + migration runner + RLS helper (`withTenant(tx,tenantId)`) | T02 | §3-A3 | test: truy vấn tenant A không thấy dữ liệu tenant B
-M0-T04 | API Fastify khung: envelope, error mapper, health, auth stub bằng JWT + tenant context | T03 | §3-A10 | test envelope OK/ERR đúng mã
-M0-T05 | apps/web Next.js 15 + Tailwind + shadcn init + token Linear + fonts | T01 | §5 | build xanh, trang trống đúng token
-M0-T06 | CI giả lập: script `scripts/ci.sh` chạy verify + e2e smoke | T05 | §2 | script chạy thành công
-M0-T07 | Seed dev: 1 tenant, 2 company, 3 site, user theo vai trò | T03 | P6 | `pnpm db:seed:dev` idempotent
+[DONE] M0-T01 | Scaffold monorepo pnpm+Turbo, TS strict, ESLint, Prettier, Vitest, scripts `verify` | - | §2 | `pnpm verify` xanh trên repo trống
+[TODO] M0-T02 | docker-compose Postgres16 + Testcontainers helper trong packages/testkit | T01 | §2 | test mẫu kết nối DB thật và chạy migration rỗng
+[TODO] M0-T03 | Drizzle + migration runner + RLS helper (`withTenant(tx,tenantId)`) | T02 | §3-A3 | test: truy vấn tenant A không thấy dữ liệu tenant B
+[TODO] M0-T04 | API Fastify khung: envelope, error mapper, health, auth stub bằng JWT + tenant context | T03 | §3-A10 | test envelope OK/ERR đúng mã
+[TODO] M0-T05 | apps/web Next.js 15 + Tailwind + shadcn init + token Linear + fonts | T01 | §5 | build xanh, trang trống đúng token
+[TODO] M0-T06 | CI giả lập: script `scripts/ci.sh` chạy verify + e2e smoke | T05 | §2 | script chạy thành công
+[TODO] M0-T07 | Seed dev: 1 tenant, 2 company, 3 site, user theo vai trò | T03 | P6 | `pnpm db:seed:dev` idempotent
 
 ## M1: Kernel (metadata, lifecycle, naming, quyền, audit)
 M1-T01 | Kiểu meta DocTypeDef/DocField + sinh Zod từ metadata | M0 | §4.1 | snapshot 3 DocType mẫu; fast-check: dữ liệu sinh theo Zod luôn qua validate
