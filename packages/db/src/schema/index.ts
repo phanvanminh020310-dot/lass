@@ -8,4 +8,5 @@ export {
   namingCounter,
   outbox,
   userPermissions,
+  workflowTasks,
 } from "./kernel.js";

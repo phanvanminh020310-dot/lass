@@ -140,3 +140,20 @@ export const outbox = pgTable("outbox", {
   publishedAt: timestamp("published_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
+
+export const workflowTasks = pgTable("workflow_tasks", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  tenantId: uuid("tenant_id")
+    .notNull()
+    .references(() => tenants.id, { onDelete: "restrict" }),
+  doctype: text("doctype").notNull(),
+  documentId: uuid("document_id").notNull(),
+  documentName: text("document_name").notNull(),
+  workflowState: text("workflow_state").notNull(),
+  assignedRole: text("assigned_role").notNull(),
+  assignedUserId: uuid("assigned_user_id"),
+  documentOwnerId: uuid("document_owner_id").notNull(),
+  status: text("status").notNull().default("open"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});

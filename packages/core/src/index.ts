@@ -47,3 +47,12 @@ export type {
   RolePermissionRule,
   UserPermissionConstraint,
 } from "./permissions/evaluate.js";
+export { evaluateWorkflowTransition, getAvailableWorkflowActions } from "./workflow/machine.js";
+export type {
+  WorkflowDefinition,
+  WorkflowEvaluationInput,
+  WorkflowEvaluationResult,
+  WorkflowGuardContext,
+  WorkflowStateDef,
+  WorkflowTransitionDef,
+} from "./workflow/machine.js";

@@ -12,6 +12,7 @@ import { companies, inTenantTransaction, type LassDatabase } from "@lass/db";
 import { extractBearerToken, verifyAuthToken, type AuthContext } from "./auth.js";
 import { AppError, err, formatZodFields, HTTP_STATUS_BY_CODE, ok } from "./errors.js";
 import { registerKernelDocsRoutes } from "./kernel/docs-routes.js";
+import { registerWorkflowInboxRoutes } from "./kernel/workflow-routes.js";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -122,6 +123,7 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   });
 
   registerKernelDocsRoutes(app, options.db, requireAuth);
+  registerWorkflowInboxRoutes(app, options.db, requireAuth);
 
   return app;
 }
