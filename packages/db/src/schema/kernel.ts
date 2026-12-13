@@ -1,4 +1,5 @@
 import {
+  boolean,
   integer,
   jsonb,
   pgTable,
@@ -80,4 +81,16 @@ export const documentChildRows = pgTable("document_child_rows", {
   data: jsonb("data").$type<Record<string, unknown>>().notNull().default({}),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const userPermissions = pgTable("user_permissions", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  tenantId: uuid("tenant_id")
+    .notNull()
+    .references(() => tenants.id, { onDelete: "restrict" }),
+  userId: uuid("user_id").notNull(),
+  allowDoctype: text("allow_doctype").notNull(),
+  allowedValue: text("allowed_value").notNull(),
+  applyToEmpty: boolean("apply_to_empty").notNull().default(true),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });

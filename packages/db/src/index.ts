@@ -5,5 +5,6 @@ export type { LassDatabase, LassTransaction } from "./client.js";
 export { syncChildRows } from "./kernel/child-table.js";
 export type { IncomingChildRow, PersistedChildRow } from "./kernel/child-table.js";
 export { allocateSeriesName } from "./kernel/naming.js";
+export { compileUserPermissionSql, loadUserPermissions } from "./kernel/user-permissions.js";
 export { getDefaultMigrationsDir, migrateDatabase } from "./migrate.js";
 export * from "./schema/index.js";

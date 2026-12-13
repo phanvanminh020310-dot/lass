@@ -3,10 +3,12 @@ import { z } from "zod";
 import {
   allocateSeriesName,
   and,
+  compileUserPermissionSql,
   desc,
   documents,
   eq,
   inTenantTransaction,
+  loadUserPermissions,
   sql,
   type LassDatabase,
 } from "@lass/db";
@@ -115,14 +117,23 @@ export function registerKernelDocsRoutes(
         throw new AppError("UNAUTHORIZED", "Phiên đăng nhập không hợp lệ.");
       }
 
-      const rows = await inTenantTransaction(db, auth.tenantId, (tx) =>
-        tx
+      const rows = await inTenantTransaction(db, auth.tenantId, async (tx) => {
+        const userPerms = await loadUserPermissions(tx, auth.userId);
+        const permCondition = compileUserPermissionSql(userPerms, {
+          Company: documents.companyId,
+          Site: documents.siteId,
+        });
+        const whereClause = permCondition
+          ? and(eq(documents.doctype, request.params.doctype), permCondition)
+          : eq(documents.doctype, request.params.doctype);
+
+        return tx
           .select()
           .from(documents)
-          .where(eq(documents.doctype, request.params.doctype))
+          .where(whereClause)
           .orderBy(desc(documents.createdAt), desc(documents.id))
-          .limit(50),
-      );
+          .limit(50);
+      });
 
       return ok(rows);
     },

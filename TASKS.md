@@ -20,8 +20,8 @@ Trạng thái: TODO | DOING | DONE | BLOCKED. Mỗi task ≤6 file. "Spec" trỏ
 [DONE] M1-T04 | Lifecycle engine (save/submit/cancel/amend) với hook registry | T02,T03 | §4.2 | test thứ tự hook; amend đặt tên `-1`,`-2`; sửa field khi docstatus=1 bị chặn trừ allowOnSubmit
 [DONE] M1-T05 | Optimistic lock (version) + Idempotency-Key middleware | T04 | §3-A7,A8 | 2 PATCH đồng thời: 1 thành công, 1 CONFLICT; POST lặp cùng key trả cùng kết quả
 [DONE] M1-T06 | Child table persistence (thay theo id, idx) | T04 | §4.2 | test thêm/sửa/xóa/đổi thứ tự dòng giữ id
-[DOING] M1-T07 | Permission evaluate() thuần: role, permlevel, ifOwner, user permission | T01 | §4.4 | property test ma trận ≥ 1000 mẫu; không vi phạm "không quyền thì không allowed"
-[TODO] M1-T08 | Biên dịch User Permission → điều kiện SQL cho list + test RLS | T07 | §4.4 | user giới hạn site A không thấy bản ghi site B qua API list
+[DONE] M1-T07 | Permission evaluate() thuần: role, permlevel, ifOwner, user permission | T01 | §4.4 | property test ma trận ≥ 1000 mẫu; không vi phạm "không quyền thì không allowed"
+[DOING] M1-T08 | Biên dịch User Permission → điều kiện SQL cho list + test RLS | T07 | §4.4 | user giới hạn site A không thấy bản ghi site B qua API list
 [TODO] M1-T09 | Audit log append-only + diff + trigger chặn UPDATE/DELETE | T04 | §4.11 | sửa chứng từ sinh 1 audit với diff đúng; UPDATE audit_log bị DB từ chối
 [TODO] M1-T10 | document_link + kiểm tra LINKED_DOCUMENTS khi cancel/delete | T04 | §4.2,4.10 | hủy chứng từ đang được chứng từ submitted khác tham chiếu → lỗi liệt kê dòng
 [TODO] M1-T11 | List query engine: filter/sort/keyset pagination/search (pg_trgm) + điều kiện quyền | T08 | §3 | test filter AND/OR cơ bản, 100k bản ghi seed trả trang < 100ms (đo trong test integration)
