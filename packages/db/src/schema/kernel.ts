@@ -2,6 +2,7 @@ import {
   boolean,
   integer,
   jsonb,
+  numeric,
   pgTable,
   primaryKey,
   smallint,
@@ -106,5 +107,21 @@ export const auditLog = pgTable("audit_log", {
   ip: text("ip"),
   action: text("action").notNull(),
   diff: jsonb("diff").$type<Record<string, { old: unknown; new: unknown }>>().notNull().default({}),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const documentLink = pgTable("document_link", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  tenantId: uuid("tenant_id")
+    .notNull()
+    .references(() => tenants.id, { onDelete: "restrict" }),
+  fromDoctype: text("from_doctype").notNull(),
+  fromId: uuid("from_id").notNull(),
+  fromLineId: uuid("from_line_id"),
+  toDoctype: text("to_doctype").notNull(),
+  toId: uuid("to_id").notNull(),
+  toLineId: uuid("to_line_id"),
+  qty: numeric("qty", { precision: 18, scale: 4 }).notNull().default("0"),
+  amount: numeric("amount", { precision: 18, scale: 4 }).notNull().default("0"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });

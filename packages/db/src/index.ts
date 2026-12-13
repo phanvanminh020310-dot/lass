@@ -6,6 +6,12 @@ export { recordAuditLog } from "./kernel/audit.js";
 export type { RecordAuditParams } from "./kernel/audit.js";
 export { syncChildRows } from "./kernel/child-table.js";
 export type { IncomingChildRow, PersistedChildRow } from "./kernel/child-table.js";
+export {
+  assertNoActiveLinkedDocuments,
+  createDocumentLink,
+  findActiveLinkedDocuments,
+} from "./kernel/document-links.js";
+export type { CreateDocumentLinkParams } from "./kernel/document-links.js";
 export { allocateSeriesName } from "./kernel/naming.js";
 export { compileUserPermissionSql, loadUserPermissions } from "./kernel/user-permissions.js";
 export { getDefaultMigrationsDir, migrateDatabase } from "./migrate.js";
