@@ -12,6 +12,16 @@ export {
   findActiveLinkedDocuments,
 } from "./kernel/document-links.js";
 export type { CreateDocumentLinkParams } from "./kernel/document-links.js";
+export { queryDocumentsList } from "./kernel/list-query.js";
+export type {
+  ListDocumentsPage,
+  ListDocumentsQuery,
+  ListFilterField,
+  ListFilterGroup,
+  ListFilterLeaf,
+  ListFilterNode,
+  ListFilterOperator,
+} from "./kernel/list-query.js";
 export { allocateSeriesName } from "./kernel/naming.js";
 export { compileUserPermissionSql, loadUserPermissions } from "./kernel/user-permissions.js";
 export { getDefaultMigrationsDir, migrateDatabase } from "./migrate.js";
