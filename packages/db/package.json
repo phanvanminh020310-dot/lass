@@ -1,0 +1,29 @@
+{
+  "name": "@lass/db",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:migrate": "pnpm build && node dist/migrate-cli.js",
+    "db:seed:dev": "pnpm build && node dist/seed/dev-cli.js"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.41.0",
+    "pg": "^8.14.1"
+  },
+  "devDependencies": {
+    "@lass/testkit": "workspace:*",
+    "@types/node": "^22.14.0",
+    "@types/pg": "^8.11.12",
+    "drizzle-kit": "^0.30.6"
+  }
+}
