@@ -16,18 +16,13 @@ import {
   ErrorState,
   PageHeader,
   StatusDot,
-  TimelinePanel,
   type ChildGridRow,
   type LinkOption,
 } from "@lass/ui";
+import { DocTimelineAside } from "@/components/doc-timeline-aside";
 import { ErpShell } from "@/components/erp-shell";
 import { ApiClientError, apiFetch } from "@/lib/api";
-import {
-  getDoctypeLabel,
-  INVOICE_ITEM_COLUMNS,
-  type DocDetailDto,
-  type TimelineDataDto,
-} from "@/lib/doc-types";
+import { getDoctypeLabel, INVOICE_ITEM_COLUMNS, type DocDetailDto } from "@/lib/doc-types";
 import { useSession } from "@/lib/session";
 
 export default function DocDetailPage() {
@@ -57,13 +52,6 @@ export default function DocDetailPage() {
     queryKey: ["doc-detail", doctype, docId, session.token],
     enabled: Boolean(session.token),
     queryFn: () => apiFetch<DocDetailDto>(`/api/v1/docs/${encodeURIComponent(doctype)}/${docId}`),
-  });
-
-  const timelineQuery = useQuery({
-    queryKey: ["doc-timeline", doctype, docId, session.token],
-    enabled: Boolean(session.token),
-    queryFn: () =>
-      apiFetch<TimelineDataDto>(`/api/v1/docs/${encodeURIComponent(doctype)}/${docId}/timeline`),
   });
 
   const doc = docQuery.data?.data;
@@ -275,27 +263,7 @@ export default function DocDetailPage() {
           ) : null}
         </div>
 
-        <aside className="space-y-4">
-          <TimelinePanel
-            audit={timelineQuery.data?.data.audit ?? []}
-            comments={timelineQuery.data?.data.comments ?? []}
-            attachments={timelineQuery.data?.data.attachments ?? []}
-            onAddComment={async (body) => {
-              await apiFetch(`/api/v1/docs/${encodeURIComponent(doctype)}/${doc.id}/comments`, {
-                method: "POST",
-                body: JSON.stringify({ body }),
-              });
-              await timelineQuery.refetch();
-            }}
-            onAddAttachment={async (fileName, mimeType, sizeBytes) => {
-              await apiFetch(`/api/v1/docs/${encodeURIComponent(doctype)}/${doc.id}/attachments`, {
-                method: "POST",
-                body: JSON.stringify({ fileName, mimeType, sizeBytes }),
-              });
-              await timelineQuery.refetch();
-            }}
-          />
-        </aside>
+        <DocTimelineAside doctype={doctype} docId={doc.id} token={session.token} />
       </div>
 
       <ConfirmDialog
