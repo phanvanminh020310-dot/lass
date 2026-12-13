@@ -1,2 +1,2 @@
 export { companies, sites, tenants, users } from "./tenant.js";
-export { documents, idempotencyKeys, namingCounter } from "./kernel.js";
+export { documentChildRows, documents, idempotencyKeys, namingCounter } from "./kernel.js";

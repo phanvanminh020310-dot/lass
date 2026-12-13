@@ -66,3 +66,18 @@ export const documents = pgTable(
     unique("documents_tenant_doctype_name_unique").on(table.tenantId, table.doctype, table.name),
   ],
 );
+
+export const documentChildRows = pgTable("document_child_rows", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  tenantId: uuid("tenant_id")
+    .notNull()
+    .references(() => tenants.id, { onDelete: "restrict" }),
+  parentId: uuid("parent_id")
+    .notNull()
+    .references(() => documents.id, { onDelete: "cascade" }),
+  parentField: text("parent_field").notNull(),
+  idx: integer("idx").notNull(),
+  data: jsonb("data").$type<Record<string, unknown>>().notNull().default({}),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
