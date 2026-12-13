@@ -1,32 +1,28 @@
 # STATE.md
 
 ## Hiện trạng
-- Milestone vừa hoàn tất: **M1: Kernel (14/14 task DONE)** + **M0-X1 DONE**
-- Task kế tiếp: **M2: UI Shell kiểu Linear + Dynamic engine (`M2-T01` → `M2-T10`)** (hoặc P1 `M1-X1`/`M1-X2`)
-- Trạng thái CI (`bash scripts/ci.sh`): **XANH** (`pnpm verify` + `pnpm test:e2e`)
+- Milestone vừa hoàn tất: **M2: UI Shell kiểu Linear + Dynamic engine (10/10 task DONE)** + **M1-X2 DONE**
+- Task kế tiếp: **M3: Kế toán nền (`M3-T01` → `M3-T09`)**
+- Trạng thái CI (`bash scripts/ci.sh`): **XANH** (`pnpm verify` + 4/4 Playwright E2E full-stack)
 
-## Báo cáo Kiểm toán Milestone M1 (§9 K1–K6)
-### 1. Đã hoàn thành (14/14 task M1 + M0-X1)
-- **M0-X1:** OpenAPI 3.1 sinh trực tiếp từ Zod (`@fastify/swagger` + `fastify-type-provider-zod`, `GET /openapi.json`, ADR-004).
-- **M1-T01:** `@lass/meta`: `DocTypeDef`/`DocField`, `buildZodSchema` (chuỗi decimal theo P3), `buildListColumns`, `buildFormLayout`, `buildStandardFilters`, snapshot 3 DocType mẫu + 1000-run `fast-check`.
-- **M1-T02:** Bảng tra chuyển trạng thái `DOCSTATUS_TRANSITIONS` + `canTransition` test đủ ma trận `(docstatus × action × isSubmittable)`.
-- **M1-T03:** Parser token (`{YYYY}`, `{YY}`, `{MM}`, `{#####}`, `{COMPANY_ABBR}`) + `naming_counter` transactional; **T-NAME** 2 luồng × 50 → 100 tên liên tục `00001..00100`, rollback trả số, cô lập RLS.
-- **M1-T04:** `LifecycleEngine` (thứ tự hook §4.2, `allowOnSubmit` chặn sửa bằng `DOCSTATUS_INVALID`, `amend` sinh `-1`/`-2` bỏ `noCopy`, `LINKED_DOCUMENTS`).
-- **M1-T05:** Optimistic lock (`If-Match` / `version`, 2 PATCH đồng thời → 1×200 + 1×409 `CONFLICT`) + `Idempotency-Key` transactional 24h TTL.
-- **M1-T06:** `syncChildRows` giữ nguyên `id` và `created_at` khi sửa/đổi thứ tự `idx`, chặn chiếm dụng dòng của chứng từ khác.
-- **M1-T07:** `evaluate()` 4 lớp (Role, User Permission, `ifOwner`, `permlevel`), `computeDocumentPermissions`, property test **1500 mẫu**.
-- **M1-T08:** `user_permissions` + `compileUserPermissionSql` gắn vào `GET /api/v1/docs/:doctype` (user giới hạn Site A không thấy Site B, tôn trọng `applyToEmpty`).
-- **M1-T09:** `audit_log` append-only + `computeFieldDiff` + trigger PostgreSQL chặn `UPDATE`/`DELETE`.
-- **M1-T10:** `document_link` + `assertNoActiveLinkedDocuments` chặn hủy chứng từ đang có chứng từ `docstatus=1` tham chiếu.
-- **M1-T11:** `queryDocumentsList` (AND/OR, `pg_trgm`, keyset cursor chính xác từng microsecond, User Permission); **100k bản ghi trả trang < 100ms**.
-- **M1-T12:** Transactional `outbox` + `pg-boss` dispatcher + `consumeOutboxIdempotently` (rollback = 0 event, redelivery chạy đúng 1 lần).
-- **M1-T13:** Workflow state machine khai báo (state/transition/guard/role/chặn tự duyệt) + `GET /api/v1/inbox/tasks` RLS.
-- **M1-T14:** Custom fields JSONB + `jsonb_custom_text` (`LEAKPROOF plpgsql`, ADR-005) + expression index xác minh dùng Index Scan qua `EXPLAIN (FORMAT JSON)` dưới RLS.
+## Báo cáo Kiểm toán Milestone M2 (§9 K1–K6 & M2-T10)
+### 1. Đã hoàn thành (10/10 task M2 + M1-X2)
+- **M1-X2:** Migration `0011_comments_attachments.sql` (`document_comments`, `document_attachments`, `lookup_tenant_id_by_slug`), API Login/Context, Link autocomplete có quyền, CRUD + Submit/Cancel/Amend + Server Totals (`MoneyDecimal`).
+- **M2-T01:** `AppShell`, `Sidebar` (232px/56px thu gọn, ghim nhóm), `Topbar` (48px), `PageFade`/`SlidePanel`/`DialogFade` (tôn trọng `prefers-reduced-motion`).
+- **M2-T02:** `CommandPalette` (`cmdk` + `⌘K`), `ShortcutHelp` (`?`), `useGlobalShortcuts` (`G+A`, `G+S`, `G+I`, `C`, `/`).
+- **M2-T03 & M2-T04:** `DataList` (nhóm theo trạng thái/ngày, chip filter, Display popover, mật độ 36px/28px, chọn nhiều, J/K/Space/Enter, giữ URL qua `nuqs`, đủ 4 trạng thái) + `PeekPanel` (Radix Dialog focus trap, Space/Esc).
+- **M2-T05 & M2-T06:** `DocForm` sinh động từ `DocTypeDef` (`@lass/meta`, section gập, `dependsOn`, khóa read-only khi `docstatus=1` trừ `allowOnSubmit`, autosave nháp 1.5s) + `ChildGrid` (dán 200 dòng TSV Excel, ảo hóa `@tanstack/react-virtual`, hiển thị tổng từ server).
+- **M2-T07 & M2-T08:** `LinkField` autocomplete có quyền, `ConfirmDialog`, `ActionBar` ẩn-hiện nút hoàn toàn theo cờ `permissions` từ API, `TimelinePanel` (bình luận + tệp đính kèm + diff `audit_log` thật).
+- **M2-T09 & M2-T10:** Trang `/login`, bộ chuyển đổi Công ty/Chi nhánh lọc dữ liệu thật, kiểm toán giao diện 3 màn mẫu lưu tại `docs/screens/` (`01-login.png`, `02-asset-list.png`, `03-invoice-detail.png`).
 
-### 2. Kiểm toán K1–K3
-- **K1 (Parity M1):** Lõi kernel đầy đủ (10 SQL migration chạy sạch trên PG 16.6); 52 file nguồn đều ≤ 244 dòng; 0 `any`/`@ts-ignore`/`TODO`/placeholder.
-- **K1 (Parity bổ sung, 0 P0 / 2 P1 / 1 P2):** `M1-X1` [P1] Copy/Duplicate & Rename/Merge; `M1-X2` [P1] Comment/Assign/Share/Tag/Attachment (sẽ nối M2-T08); `M1-X3` [P2] Metadata schema drift test (A2). Import dry-run đã nằm ở M9-T04.
-- **K3 (Property tests):** Tất cả property test (`decimal`, `meta`, `permissions`) đều chạy ≥ 1000 mẫu ngẫu nhiên.
+### 2. Kiểm toán §8-Giao diện & Kỹ thuật
+- **0 thẻ HTML thô** (`<button>`, `<input>`, `<table>`, `<select>`, `<textarea>`) trong `apps/web/src` — 100% dùng `@lass/ui`.
+- **0 CSS file mới / CSS module**, **0 mock data**, **0 `any`/`@ts-ignore`/`TODO`**, mọi file nguồn đều **≤ 300 dòng**.
+- **Ảnh chụp kiểm toán (`docs/screens/`):** 3 màn đạt chuẩn thẩm mỹ Linear (phẳng, mật độ cao, chấm trạng thái 8px, Inter + Geist Mono, tiếng Việt có dấu).
 
-### 3. Chờ quyết định / Bước kế tiếp
-- Toàn bộ **M0** và **M1** đã XANH và push lên `origin/main`. Sẵn sàng đi tiếp **M2 (UI Shell kiểu Linear + Dynamic engine)** khi anh xác nhận.
+### 3. Phát sinh kiểm toán (0 P0, 1 P1, 1 P2)
+- `M2-X1` [P1]: Saved views & bulk actions trên DataList.
+- `M2-X2` [P2]: Toggle Dark mode theo CSS variables `.dark` & Print preview (M9-T03).
+
+### 4. Bước kế tiếp
+- Toàn bộ **M0, M1, M2** đã XANH trên PostgreSQL 16.6 thật + Playwright Chromium và push lên `origin/main`. Sẵn sàng đi tiếp **M3 (Kế toán nền)** khi anh xác nhận.

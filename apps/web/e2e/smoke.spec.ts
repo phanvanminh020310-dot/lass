@@ -5,9 +5,7 @@ test("home page loads cleanly with Linear design tokens and Vietnamese copy", as
   const pageErrors: string[] = [];
 
   page.on("console", (msg) => {
-    if (msg.type() === "error") {
-      consoleErrors.push(msg.text());
-    }
+    if (msg.type() === "error") consoleErrors.push(msg.text());
   });
   page.on("pageerror", (error) => {
     pageErrors.push(error.message);
@@ -17,9 +15,7 @@ test("home page loads cleanly with Linear design tokens and Vietnamese copy", as
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle(/Lass ERP/);
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");
-
-  await expect(page.getByText("Không gian làm việc")).toBeVisible();
-  await expect(page.getByText("Chưa có phân hệ nghiệp vụ nào được bật")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Không gian làm việc" })).toBeVisible();
 
   const tokens = await page.evaluate(() => {
     const rootStyle = getComputedStyle(document.documentElement);
