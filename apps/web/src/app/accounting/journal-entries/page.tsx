@@ -1,9 +1,9 @@
 "use client";
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { BookOpen, Check, Plus, XCircle } from "lucide-react";
+import { BookOpen, Check, XCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import {
   Button,
@@ -11,28 +11,19 @@ import {
   DataSkeleton,
   EmptyState,
   ErrorState,
-  Input,
   PageHeader,
-  SelectInput,
   StatusDot,
 } from "@lass/ui";
 import { ErpShell } from "@/components/erp-shell";
+import { JeCreateForm, type AccountOption } from "@/components/je-create-form";
 import { ApiClientError, apiFetch } from "@/lib/api";
 import { useSession } from "@/lib/session";
-
-interface AccountOption {
-  readonly id: string;
-  readonly code: string;
-  readonly name: string;
-  readonly isGroup: boolean;
-}
 
 interface JournalEntryDoc {
   readonly id: string;
   readonly name: string;
   readonly title: string;
   readonly docstatus: number;
-  readonly data: Record<string, unknown>;
   readonly createdAt: string;
 }
 
@@ -41,17 +32,13 @@ export default function JournalEntriesPage() {
   const queryClient = useQueryClient();
   const session = useSession();
 
-  const [title, setTitle] = useState("");
-  const [postingDate, setPostingDate] = useState("2026-06-15");
-  const [debitAccountId, setDebitAccountId] = useState("");
-  const [creditAccountId, setCreditAccountId] = useState("");
-  const [amount, setAmount] = useState("3500000.00");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [pendingAction, setPendingAction] = useState<{
     id: string;
     type: "submit" | "cancel";
   } | null>(null);
+
   const coaQuery = useQuery({
     queryKey: ["coa", session.activeCompanyId, session.token],
     enabled: Boolean(session.token),
@@ -60,6 +47,7 @@ export default function JournalEntriesPage() {
         `/api/v1/accounting/coa${session.activeCompanyId ? `?companyId=${session.activeCompanyId}` : ""}`,
       ),
   });
+
   const jeQuery = useQuery({
     queryKey: ["journal-entries", session.token],
     enabled: Boolean(session.token),
@@ -69,33 +57,6 @@ export default function JournalEntriesPage() {
   const leafAccounts = (coaQuery.data?.data ?? []).filter((a) => !a.isGroup);
   const entries = jeQuery.data?.data ?? [];
 
-  const handleCreate = async (e: FormEvent) => {
-    e.preventDefault();
-    setErrorMsg(null);
-    setBusy(true);
-    try {
-      await apiFetch("/api/v1/accounting/journal-entries", {
-        method: "POST",
-        body: JSON.stringify({
-          companyId: session.activeCompanyId || undefined,
-          postingDate,
-          title,
-          lines: [
-            { accountId: debitAccountId, debit: amount },
-            { accountId: creditAccountId, credit: amount },
-          ],
-        }),
-      });
-      toast.success("Đã tạo bút toán nháp.");
-      setTitle("");
-      await queryClient.invalidateQueries({ queryKey: ["journal-entries"] });
-    } catch (err) {
-      setErrorMsg(err instanceof ApiClientError ? err.message : "Tạo bút toán thất bại.");
-    } finally {
-      setBusy(false);
-    }
-  };
-
   const runAction = async () => {
     if (!pendingAction) return;
     setBusy(true);
@@ -103,9 +64,7 @@ export default function JournalEntriesPage() {
     try {
       await apiFetch(
         `/api/v1/accounting/journal-entries/${pendingAction.id}/${pendingAction.type}`,
-        {
-          method: "POST",
-        },
+        { method: "POST" },
       );
       toast.success(
         pendingAction.type === "submit"
@@ -141,101 +100,19 @@ export default function JournalEntriesPage() {
         </div>
       ) : (
         <div className="space-y-6 p-6">
-          <form
-            onSubmit={(e) => void handleCreate(e)}
-            className="rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--surface-subtle)] p-4"
-          >
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
-              <div className="md:col-span-2">
-                <label className="mb-1 block text-[12px] text-[var(--text-muted)]">Diễn giải</label>
-                <Input
-                  data-testid="je-title-input"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="VD: Thanh toán chi phí văn phòng"
-                  required
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-[12px] text-[var(--text-muted)]">
-                  Ngày hạch toán
-                </label>
-                <Input
-                  type="date"
-                  data-testid="je-date-input"
-                  value={postingDate}
-                  onChange={(e) => setPostingDate(e.target.value)}
-                  required
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-[12px] text-[var(--text-muted)]">
-                  Số tiền (Nợ = Có)
-                </label>
-                <Input
-                  data-testid="je-amount-input"
-                  value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
-                  className="font-mono"
-                  required
-                />
-              </div>
-              <div className="flex items-end">
-                <Button
-                  type="submit"
-                  size="sm"
-                  data-testid="je-create-btn"
-                  disabled={busy || !debitAccountId || !creditAccountId}
-                  className="w-full"
-                >
-                  <Plus className="h-3.5 w-3.5" />
-                  Tạo JE nháp
-                </Button>
-              </div>
-              <div className="md:col-span-2">
-                <label className="mb-1 block text-[12px] text-[var(--text-muted)]">
-                  Tài khoản Nợ (Dr)
-                </label>
-                <SelectInput
-                  data-testid="je-debit-account"
-                  value={debitAccountId}
-                  onChange={(e) => setDebitAccountId(e.target.value)}
-                  required
-                >
-                  <option value="">-- Chọn TK Nợ --</option>
-                  {leafAccounts.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.code} — {a.name}
-                    </option>
-                  ))}
-                </SelectInput>
-              </div>
-              <div className="md:col-span-2">
-                <label className="mb-1 block text-[12px] text-[var(--text-muted)]">
-                  Tài khoản Có (Cr)
-                </label>
-                <SelectInput
-                  data-testid="je-credit-account"
-                  value={creditAccountId}
-                  onChange={(e) => setCreditAccountId(e.target.value)}
-                  required
-                >
-                  <option value="">-- Chọn TK Có --</option>
-                  {leafAccounts.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.code} — {a.name}
-                    </option>
-                  ))}
-                </SelectInput>
-              </div>
-            </div>
+          <JeCreateForm
+            companyId={session.activeCompanyId}
+            leafAccounts={leafAccounts}
+            onCreated={async () => {
+              await queryClient.invalidateQueries({ queryKey: ["journal-entries"] });
+            }}
+          />
 
-            {errorMsg ? (
-              <p role="alert" className="mt-3 text-[12px] text-[var(--danger)]">
-                {errorMsg}
-              </p>
-            ) : null}
-          </form>
+          {errorMsg ? (
+            <p role="alert" className="text-[12px] text-[var(--danger)]">
+              {errorMsg}
+            </p>
+          ) : null}
 
           {jeQuery.isLoading ? (
             <DataSkeleton rows={5} />
@@ -253,22 +130,20 @@ export default function JournalEntriesPage() {
                   data-testid="je-row"
                   className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-[var(--surface-subtle)]"
                 >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-[12px] text-[var(--text-muted)]">
-                        {je.name}
-                      </span>
-                      <span className="font-medium text-[var(--text)]">{je.title}</span>
-                      <StatusDot
-                        tone={
-                          je.docstatus === 1
-                            ? "submitted"
-                            : je.docstatus === 2
-                              ? "cancelled"
-                              : "draft"
-                        }
-                      />
-                    </div>
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span className="font-mono text-[12px] text-[var(--text-muted)]">
+                      {je.name}
+                    </span>
+                    <span className="truncate font-medium text-[var(--text)]">{je.title}</span>
+                    <StatusDot
+                      tone={
+                        je.docstatus === 1
+                          ? "submitted"
+                          : je.docstatus === 2
+                            ? "cancelled"
+                            : "draft"
+                      }
+                    />
                   </div>
                   <div className="flex items-center gap-2">
                     {je.docstatus === 0 ? (
