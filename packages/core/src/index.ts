@@ -27,3 +27,21 @@ export type {
 } from "./lifecycle/transitions.js";
 export { buildAmendmentName, formatSeriesName, parseNamingPattern } from "./naming/pattern.js";
 export type { NamingPatternContext, ParsedNamingPattern } from "./naming/pattern.js";
+export {
+  PERMISSION_ACTIONS,
+  computeCollectionPermissions,
+  computeDocumentPermissions,
+  evaluate,
+  evaluateFieldAccess,
+} from "./permissions/evaluate.js";
+export type {
+  DocLinkFieldMeta,
+  DocumentPermissionsDto,
+  PermissionAction,
+  PermissionDecision,
+  PermissionDocContext,
+  PermissionDocTypeMeta,
+  PermissionUserContext,
+  RolePermissionRule,
+  UserPermissionConstraint,
+} from "./permissions/evaluate.js";
