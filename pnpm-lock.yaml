@@ -141,6 +141,12 @@ importers:
         specifier: ^0.30.6
         version: 0.30.6
 
+  packages/meta:
+    dependencies:
+      zod:
+        specifier: ^3.24.2
+        version: 3.25.76
+
   packages/testkit:
     dependencies:
       '@testcontainers/postgresql':

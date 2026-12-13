@@ -14,20 +14,20 @@ Trạng thái: TODO | DOING | DONE | BLOCKED. Mỗi task ≤6 file. "Spec" trỏ
 [TODO] M0-X2 | [P2] Thêm @next/eslint-plugin-next vào eslint.config.mjs | M0-T05 | §2 | `next build` không còn cảnh báo thiếu Next ESLint plugin
 
 ## M1: Kernel (metadata, lifecycle, naming, quyền, audit)
-M1-T01 | Kiểu meta DocTypeDef/DocField + sinh Zod từ metadata | M0 | §4.1 | snapshot 3 DocType mẫu; fast-check: dữ liệu sinh theo Zod luôn qua validate
-M1-T02 | Bảng tra chuyển docstatus + hàm `canTransition` | T01 | §4.2 | test từng ô ma trận (action × docstatus)
-M1-T03 | Naming counter + parser pattern + cấp số transactional | M0-T03 | §4.3 | T-NAME: 2 luồng × 50 → 100 tên liên tục, không trùng/hổng; rollback trả số
-M1-T04 | Lifecycle engine (save/submit/cancel/amend) với hook registry | T02,T03 | §4.2 | test thứ tự hook; amend đặt tên `-1`,`-2`; sửa field khi docstatus=1 bị chặn trừ allowOnSubmit
-M1-T05 | Optimistic lock (version) + Idempotency-Key middleware | T04 | §3-A7,A8 | 2 PATCH đồng thời: 1 thành công, 1 CONFLICT; POST lặp cùng key trả cùng kết quả
-M1-T06 | Child table persistence (thay theo id, idx) | T04 | §4.2 | test thêm/sửa/xóa/đổi thứ tự dòng giữ id
-M1-T07 | Permission evaluate() thuần: role, permlevel, ifOwner, user permission | T01 | §4.4 | property test ma trận ≥ 1000 mẫu; không vi phạm "không quyền thì không allowed"
-M1-T08 | Biên dịch User Permission → điều kiện SQL cho list + test RLS | T07 | §4.4 | user giới hạn site A không thấy bản ghi site B qua API list
-M1-T09 | Audit log append-only + diff + trigger chặn UPDATE/DELETE | T04 | §4.11 | sửa chứng từ sinh 1 audit với diff đúng; UPDATE audit_log bị DB từ chối
-M1-T10 | document_link + kiểm tra LINKED_DOCUMENTS khi cancel/delete | T04 | §4.2,4.10 | hủy chứng từ đang được chứng từ submitted khác tham chiếu → lỗi liệt kê dòng
-M1-T11 | List query engine: filter/sort/keyset pagination/search (pg_trgm) + điều kiện quyền | T08 | §3 | test filter AND/OR cơ bản, 100k bản ghi seed trả trang < 100ms (đo trong test integration)
-M1-T12 | Outbox + worker pg-boss | T04 | §3-A6 | event ghi cùng transaction; rollback thì không có event; worker xử lý at-least-once idempotent
-M1-T13 | Workflow state machine khai báo (state, transition, guard, role) + task inbox API | T07 | §4 (kernel) | test chuyển trạng thái hợp lệ/không hợp lệ, tự duyệt bị chặn khi cấu hình
-M1-T14 | Custom field JSONB + index biểu thức | T01 | §3-A4 | thêm field tùy biến, lọc theo nó dùng index (kiểm EXPLAIN trong test)
+[DOING] M1-T01 | Kiểu meta DocTypeDef/DocField + sinh Zod từ metadata | M0 | §4.1 | snapshot 3 DocType mẫu; fast-check: dữ liệu sinh theo Zod luôn qua validate
+[TODO] M1-T02 | Bảng tra chuyển docstatus + hàm `canTransition` | T01 | §4.2 | test từng ô ma trận (action × docstatus)
+[TODO] M1-T03 | Naming counter + parser pattern + cấp số transactional | M0-T03 | §4.3 | T-NAME: 2 luồng × 50 → 100 tên liên tục, không trùng/hổng; rollback trả số
+[TODO] M1-T04 | Lifecycle engine (save/submit/cancel/amend) với hook registry | T02,T03 | §4.2 | test thứ tự hook; amend đặt tên `-1`,`-2`; sửa field khi docstatus=1 bị chặn trừ allowOnSubmit
+[TODO] M1-T05 | Optimistic lock (version) + Idempotency-Key middleware | T04 | §3-A7,A8 | 2 PATCH đồng thời: 1 thành công, 1 CONFLICT; POST lặp cùng key trả cùng kết quả
+[TODO] M1-T06 | Child table persistence (thay theo id, idx) | T04 | §4.2 | test thêm/sửa/xóa/đổi thứ tự dòng giữ id
+[TODO] M1-T07 | Permission evaluate() thuần: role, permlevel, ifOwner, user permission | T01 | §4.4 | property test ma trận ≥ 1000 mẫu; không vi phạm "không quyền thì không allowed"
+[TODO] M1-T08 | Biên dịch User Permission → điều kiện SQL cho list + test RLS | T07 | §4.4 | user giới hạn site A không thấy bản ghi site B qua API list
+[TODO] M1-T09 | Audit log append-only + diff + trigger chặn UPDATE/DELETE | T04 | §4.11 | sửa chứng từ sinh 1 audit với diff đúng; UPDATE audit_log bị DB từ chối
+[TODO] M1-T10 | document_link + kiểm tra LINKED_DOCUMENTS khi cancel/delete | T04 | §4.2,4.10 | hủy chứng từ đang được chứng từ submitted khác tham chiếu → lỗi liệt kê dòng
+[TODO] M1-T11 | List query engine: filter/sort/keyset pagination/search (pg_trgm) + điều kiện quyền | T08 | §3 | test filter AND/OR cơ bản, 100k bản ghi seed trả trang < 100ms (đo trong test integration)
+[TODO] M1-T12 | Outbox + worker pg-boss | T04 | §3-A6 | event ghi cùng transaction; rollback thì không có event; worker xử lý at-least-once idempotent
+[TODO] M1-T13 | Workflow state machine khai báo (state, transition, guard, role) + task inbox API | T07 | §4 (kernel) | test chuyển trạng thái hợp lệ/không hợp lệ, tự duyệt bị chặn khi cấu hình
+[TODO] M1-T14 | Custom field JSONB + index biểu thức | T01 | §3-A4 | thêm field tùy biến, lọc theo nó dùng index (kiểm EXPLAIN trong test)
 Parity checklist M1: copy/duplicate, rename/merge, comment/assign/share/tag, attachment, import dry-run, versioning metadata.
 
 ## M2: UI Shell kiểu Linear + Dynamic engine (làm đẹp một lần, dùng cho mọi module)
