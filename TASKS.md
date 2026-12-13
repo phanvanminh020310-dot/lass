@@ -50,15 +50,17 @@ Parity checklist M2: saved views, bulk actions, kanban/calendar view (P1), print
 
 ## M3: Kế toán nền
 [DONE] M3-T01 | Company, Fiscal Year, Currency, Exchange Rate | M1 | | CRUD + test kỳ không chồng lấp (exclusion constraint)
-[TODO] M3-T02 | Chart of Accounts (ltree), loại tài khoản, tài khoản mặc định company, mẫu COA cấu hình | T01 | | thêm/di chuyển nhánh giữ đúng cây; không xóa tài khoản đã có GL
-[TODO] M3-T03 | gl_entry + trigger bất biến + partition + invariant ΣDr=ΣCr tại cuối transaction | T02 | §4.5 | property test 1000 voucher ngẫu nhiên cân; vi phạm → UNBALANCED; UPDATE/DELETE bị chặn
-[TODO] M3-T04 | Hàm `postGL(voucher, entries)` + hủy bằng bút toán đảo + round-off | T03 | §4.5 | test hủy cho tổng bằng 0; chênh 0.01 vào Round Off; 0.02 → UNBALANCED
-[TODO] M3-T05 | Period lock + account_balance projection (cùng transaction) | T04 | §4.5 | ghi vào kỳ khóa → PERIOD_CLOSED; projection = tổng GL (test đối soát)
-[TODO] M3-T06 | Journal Entry DocType (submittable) + controller | T04,M1-T04 | | submit sinh GL đúng; cancel đảo; lệch Nợ/Có không submit được
-[TODO] M3-T07 | Cost Center, Accounting Dimension (cấu hình dimension động) | T02 | | GL lưu dimension; báo cáo lọc theo dimension
-[TODO] M3-T08 | Báo cáo: General Ledger, Trial Balance (đọc projection, so sánh GL) | T05 | | TB tổng Nợ = tổng Có; GL khớp projection
-[TODO] M3-T09 | UI: Journal Entry + COA tree + GL/TB report | M2,T06,T08 | §5 | E2E: tạo JE, ghi sổ, xem GL, hủy
+[DONE] M3-T02 | Chart of Accounts (ltree), loại tài khoản, tài khoản mặc định company, mẫu COA cấu hình | T01 | | thêm/di chuyển nhánh giữ đúng cây; không xóa tài khoản đã có GL
+[DONE] M3-T03 | gl_entry + trigger bất biến + partition + invariant ΣDr=ΣCr tại cuối transaction | T02 | §4.5 | property test 1000 voucher ngẫu nhiên cân; vi phạm → UNBALANCED; UPDATE/DELETE bị chặn
+[DONE] M3-T04 | Hàm `postGL(voucher, entries)` + hủy bằng bút toán đảo + round-off | T03 | §4.5 | test hủy cho tổng bằng 0; chênh 0.01 vào Round Off; 0.02 → UNBALANCED
+[DONE] M3-T05 | Period lock + account_balance projection (cùng transaction) | T04 | §4.5 | ghi vào kỳ khóa → PERIOD_CLOSED; projection = tổng GL (test đối soát)
+[DONE] M3-T06 | Journal Entry DocType (submittable) + controller | T04,M1-T04 | | submit sinh GL đúng; cancel đảo; lệch Nợ/Có không submit được
+[DONE] M3-T07 | Cost Center, Accounting Dimension (cấu hình dimension động) | T02 | | GL lưu dimension; báo cáo lọc theo dimension
+[DONE] M3-T08 | Báo cáo: General Ledger, Trial Balance (đọc projection, so sánh GL) | T05 | | TB tổng Nợ = tổng Có; GL khớp projection
+[DONE] M3-T09 | UI: Journal Entry + COA tree + GL/TB report | M2,T06,T08 | §5 | E2E: tạo JE, ghi sổ, xem GL, hủy
 Parity checklist M3: opening entry, multi-currency JE, finance book, budget (P2), period closing voucher.
+[TODO] M3-X1 | [P1] Opening Entry, Multi-currency JE & Period Closing Voucher | M3-T06 | §4.5 | ghi sổ đầu kỳ, JE đa tiền tệ quy đổi tỷ giá, chứng từ kết chuyển cuối kỳ
+[TODO] M3-X2 | [P2] Finance Book & Budget kiểm soát ngân sách theo Cost Center | M3-T07 | §4.5 | cảnh báo/chặn vượt ngân sách khi postGL
 
 ## M4: Thuế, hóa đơn bán/mua
 M4-T01 | Tax engine thuần (§4.6) | M0 | §4.6 | T-TAX-1, T-TAX-2 đúng đến từng xu; property: độc lập thứ tự dòng hàng

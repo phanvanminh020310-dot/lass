@@ -1,28 +1,24 @@
 # STATE.md
 
 ## Hiện trạng
-- Milestone vừa hoàn tất: **M2: UI Shell kiểu Linear + Dynamic engine (10/10 task DONE)** + **M1-X2 DONE**
-- Task kế tiếp: **M3: Kế toán nền (`M3-T01` → `M3-T09`)**
-- Trạng thái CI (`bash scripts/ci.sh`): **XANH** (`pnpm verify` + 4/4 Playwright E2E full-stack)
+- Milestone vừa hoàn tất: **M3: Kế toán nền (9/9 task DONE)**
+- Task kế tiếp: **M4: Thuế, hóa đơn bán/mua (`M4-T01` → `M4-T09`)**
+- Trạng thái CI (`bash scripts/ci.sh`): **XANH** (`pnpm verify` + 5/5 Playwright E2E full-stack)
 
-## Báo cáo Kiểm toán Milestone M2 (§9 K1–K6 & M2-T10)
-### 1. Đã hoàn thành (10/10 task M2 + M1-X2)
-- **M1-X2:** Migration `0011_comments_attachments.sql` (`document_comments`, `document_attachments`, `lookup_tenant_id_by_slug`), API Login/Context, Link autocomplete có quyền, CRUD + Submit/Cancel/Amend + Server Totals (`MoneyDecimal`).
-- **M2-T01:** `AppShell`, `Sidebar` (232px/56px thu gọn, ghim nhóm), `Topbar` (48px), `PageFade`/`SlidePanel`/`DialogFade` (tôn trọng `prefers-reduced-motion`).
-- **M2-T02:** `CommandPalette` (`cmdk` + `⌘K`), `ShortcutHelp` (`?`), `useGlobalShortcuts` (`G+A`, `G+S`, `G+I`, `C`, `/`).
-- **M2-T03 & M2-T04:** `DataList` (nhóm theo trạng thái/ngày, chip filter, Display popover, mật độ 36px/28px, chọn nhiều, J/K/Space/Enter, giữ URL qua `nuqs`, đủ 4 trạng thái) + `PeekPanel` (Radix Dialog focus trap, Space/Esc).
-- **M2-T05 & M2-T06:** `DocForm` sinh động từ `DocTypeDef` (`@lass/meta`, section gập, `dependsOn`, khóa read-only khi `docstatus=1` trừ `allowOnSubmit`, autosave nháp 1.5s) + `ChildGrid` (dán 200 dòng TSV Excel, ảo hóa `@tanstack/react-virtual`, hiển thị tổng từ server).
-- **M2-T07 & M2-T08:** `LinkField` autocomplete có quyền, `ConfirmDialog`, `ActionBar` ẩn-hiện nút hoàn toàn theo cờ `permissions` từ API, `TimelinePanel` (bình luận + tệp đính kèm + diff `audit_log` thật).
-- **M2-T09 & M2-T10:** Trang `/login`, bộ chuyển đổi Công ty/Chi nhánh lọc dữ liệu thật, kiểm toán giao diện 3 màn mẫu lưu tại `docs/screens/` (`01-login.png`, `02-asset-list.png`, `03-invoice-detail.png`).
+## Báo cáo Kiểm toán Milestone M3 (§9 K1–K6)
+### 1. Đã hoàn thành (9/9 task M3)
+- **M3-T01:** `currencies`, `exchange_rates`, `fiscal_years` với PostgreSQL `EXCLUDE USING gist` (`btree_gist`) chặn kỳ kế toán chồng lấp trên cùng công ty.
+- **M3-T02:** `accounts` (`ltree` + GiST index), `company_default_accounts`, `seedStandardCoa` (21 tài khoản chuẩn), `moveAccountSubtree` cập nhật nguyên nhánh con, chặn xóa tài khoản đã có GL (`LINKED_DOCUMENTS`).
+- **M3-T03:** `gl_entry` partition theo năm (`2025..2028 + default`), CHECK `debit XOR credit`, trigger bất biến chặn `UPDATE`/`DELETE`, `CONSTRAINT TRIGGER ... DEFERRABLE INITIALLY DEFERRED` ép `ΣDr = ΣCr` tại cuối transaction + property test **1000 voucher ngẫu nhiên**.
+- **M3-T04:** `postGL()` + tự động làm tròn `≤ 0.01` vào Round Off (`8119`) và từ chối `≥ 0.02` bằng `UNBALANCED`; `reverseGL()` ghi bút toán đảo + đánh dấu hủy qua bảng phụ `gl_entry_status` (không chạm `gl_entry`).
+- **M3-T05:** `period_locks` chặn ghi vào kỳ khóa (`PERIOD_CLOSED`) + projection `account_balance` (`YYYY-MM`) cập nhật cùng transaction, đối soát khớp 100% `SUM(gl_entry)`.
+- **M3-T06:** `Journal Entry` submittable (`createJournalEntry` / `submitJournalEntry` / `cancelJournalEntry`) tích hợp `postGL`/`reverseGL` & `audit_log`.
+- **M3-T07 & M3-T08:** `cost_centers` (`ltree`), `accounting_dimensions` động lưu trong `gl_entry.dimensions`, báo cáo General Ledger (lọc theo Cost Center & Dimension) & Trial Balance (đọc `account_balance`, `ΣDr = ΣCr`).
+- **M3-T09:** API `/api/v1/accounting/*` + 3 màn UI Linear (`/accounting/coa`, `/accounting/journal-entries`, `/accounting/reports`) + Playwright E2E tạo JE → ghi sổ → xem GL/TB → hủy.
 
-### 2. Kiểm toán §8-Giao diện & Kỹ thuật
-- **0 thẻ HTML thô** (`<button>`, `<input>`, `<table>`, `<select>`, `<textarea>`) trong `apps/web/src` — 100% dùng `@lass/ui`.
-- **0 CSS file mới / CSS module**, **0 mock data**, **0 `any`/`@ts-ignore`/`TODO`**, mọi file nguồn đều **≤ 300 dòng**.
-- **Ảnh chụp kiểm toán (`docs/screens/`):** 3 màn đạt chuẩn thẩm mỹ Linear (phẳng, mật độ cao, chấm trạng thái 8px, Inter + Geist Mono, tiếng Việt có dấu).
+### 2. Phát sinh kiểm toán (0 P0, 1 P1, 1 P2)
+- `M3-X1` [P1]: Opening Entry, Multi-currency JE & Period Closing Voucher.
+- `M3-X2` [P2]: Finance Book & Budget theo Cost Center.
 
-### 3. Phát sinh kiểm toán (0 P0, 1 P1, 1 P2)
-- `M2-X1` [P1]: Saved views & bulk actions trên DataList.
-- `M2-X2` [P2]: Toggle Dark mode theo CSS variables `.dark` & Print preview (M9-T03).
-
-### 4. Bước kế tiếp
-- Toàn bộ **M0, M1, M2** đã XANH trên PostgreSQL 16.6 thật + Playwright Chromium và push lên `origin/main`. Sẵn sàng đi tiếp **M3 (Kế toán nền)** khi anh xác nhận.
+### 3. Bước kế tiếp
+- Toàn bộ **M0, M1, M2, M3** đã XANH và push lên `origin/main`. Sẵn sàng đi tiếp **M4 (Thuế, hóa đơn bán/mua)** — bắt đầu từ Tax Engine thuần `M4-T01` (T-TAX-1, T-TAX-2) khi anh xác nhận.

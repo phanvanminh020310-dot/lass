@@ -1,8 +1,11 @@
 "use client";
 
 import {
+  BookOpen,
   Box,
+  FileSpreadsheet,
   FileText,
+  FolderTree,
   Inbox,
   LayoutDashboard,
   LogIn,
@@ -75,6 +78,27 @@ export function ErpShell({
         href: "/docs/Asset",
         icon: <Box className="h-4 w-4" />,
         group: "Nghiệp vụ",
+      },
+      {
+        id: "coa",
+        label: "Hệ thống tài khoản",
+        href: "/accounting/coa",
+        icon: <FolderTree className="h-4 w-4" />,
+        group: "Kế toán",
+      },
+      {
+        id: "je",
+        label: "Bút toán tổng hợp",
+        href: "/accounting/journal-entries",
+        icon: <BookOpen className="h-4 w-4" />,
+        group: "Kế toán",
+      },
+      {
+        id: "gl-reports",
+        label: "Sổ cái & Cân đối",
+        href: "/accounting/reports",
+        icon: <FileSpreadsheet className="h-4 w-4" />,
+        group: "Kế toán",
       },
     ],
     [],
