@@ -27,8 +27,11 @@ Trạng thái: TODO | DOING | DONE | BLOCKED. Mỗi task ≤6 file. "Spec" trỏ
 [DONE] M1-T11 | List query engine: filter/sort/keyset pagination/search (pg_trgm) + điều kiện quyền | T08 | §3 | test filter AND/OR cơ bản, 100k bản ghi seed trả trang < 100ms (đo trong test integration)
 [DONE] M1-T12 | Outbox + worker pg-boss | T04 | §3-A6 | event ghi cùng transaction; rollback thì không có event; worker xử lý at-least-once idempotent
 [DONE] M1-T13 | Workflow state machine khai báo (state, transition, guard, role) + task inbox API | T07 | §4 (kernel) | test chuyển trạng thái hợp lệ/không hợp lệ, tự duyệt bị chặn khi cấu hình
-[DOING] M1-T14 | Custom field JSONB + index biểu thức | T01 | §3-A4 | thêm field tùy biến, lọc theo nó dùng index (kiểm EXPLAIN trong test)
+[DONE] M1-T14 | Custom field JSONB + index biểu thức | T01 | §3-A4 | thêm field tùy biến, lọc theo nó dùng index (kiểm EXPLAIN trong test)
 Parity checklist M1: copy/duplicate, rename/merge, comment/assign/share/tag, attachment, import dry-run, versioning metadata.
+[TODO] M1-X1 | [P1] Copy/Duplicate document & Rename/Merge master data API | M1-T04 | §4.2 | copy bỏ field noCopy; rename giữ toàn vẹn khóa ngoại
+[TODO] M1-X2 | [P1] Comment, Assignment, Share, Tag & Attachment tables + API (gắn M2-T08) | M1-T09 | §4.11 | CRUD + RLS theo (doctype, document_id)
+[TODO] M1-X3 | [P2] Metadata schema versioning & migration drift test (A2) | M1-T01 | §3-A2 | test đối chiếu 100% field metadata có cột tương ứng trong Drizzle schema
 
 ## M2: UI Shell kiểu Linear + Dynamic engine (làm đẹp một lần, dùng cho mọi module)
 M2-T01 | AppShell, Sidebar (thu gọn, ghim), Topbar, PageFade | M0-T05 | §5 | Playwright: điều hướng, thu gọn sidebar, reduced-motion tắt animation

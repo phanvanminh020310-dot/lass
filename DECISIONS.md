@@ -25,3 +25,8 @@ Ghi nhận các Architecture Decision Records (ADR) phát sinh trong quá trình
 - **Bối cảnh:** AGENTS.md §2 yêu cầu `apps/api` dùng `Fastify 5 + Zod (REST, OpenAPI sinh từ Zod)`.
 - **Quyết định:** Dùng `@fastify/swagger` + `fastify-type-provider-zod` để biên dịch trực tiếp Zod route schema sang OpenAPI 3.1 JSON tại `GET /openapi.json`.
 - **Hệ quả:** Route validation và tài liệu OpenAPI dùng chung 1 nguồn sự thật (Zod schema), không lệch nhau.
+
+## ADR-005: Hàm `jsonb_custom_text` (`LEAKPROOF plpgsql`) cho expression index JSONB dưới RLS (M1-T14)
+- **Bối cảnh:** Trong PostgreSQL 16, toán tử `jsonb ->> text` (`jsonb_object_field_text`) có `proleakproof = false`, nên trên bảng bật `FORCE ROW LEVEL SECURITY` cho role non-superuser (`lass_app`), planner chặn không đẩy biểu thức `(custom ->> 'key')` xuống B-tree expression index và ép Seq Scan.
+- **Quyết định:** Tạo hàm `jsonb_custom_text(doc jsonb, key text) RETURNS text LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE LEAKPROOF` (không dùng `LANGUAGE sql` vì PostgreSQL inline hàm SQL làm mất cờ `LEAKPROOF`) và đánh expression index trên `(tenant_id, doctype, jsonb_custom_text(custom, '<fieldname>'))`.
+- **Hệ quả:** Giữ nguyên bảo mật RLS (trích khóa JSONB chỉ trả text hoặc NULL, không bao giờ ném lỗi rò rỉ dữ liệu) đồng thời cho phép PostgreSQL dùng Index Scan thực sự trên custom field (xác minh bằng `EXPLAIN (FORMAT JSON)`).

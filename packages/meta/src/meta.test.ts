@@ -54,7 +54,7 @@ describe("DocType metadata & generators (M1-T01, §4.1)", () => {
           expect(parsed.success).toBe(true);
         },
       ),
-      { numRuns: 200 },
+      { numRuns: 1000 },
     );
 
     // Rejects JS number for Currency field (P3)
