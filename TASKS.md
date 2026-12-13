@@ -113,21 +113,21 @@ Parity checklist M6: landed cost voucher, pick list, putaway, in-transit, reserv
 [DONE] M7-T08 | Kịch bản E2E đầu-cuối: mua → nhập kho → bán → thu tiền → xem GL/TB/Stock | T07 | | giá vốn, lãi gộp, công nợ đều khớp tính tay
 
 ## M8: Tài sản
-[DOING] M8-T01 | Asset Category, Asset DocType + vòng đời (draft → submitted → in_use → disposed) | M3,M4 | §4.9 | submit ghi nhận tài sản (Dr Fixed Asset / Cr Payable hoặc từ Purchase Invoice)
-[DOING] M8-T02 | Depreciation engine thuần | M0 | §4.9 | T-DEP-1/2/3; property: Σ=cost-salvage, NBV≥salvage
-[TODO] M8-T03 | Depreciation schedule + job post idempotent | T02,M3 | §4.9 | chạy 2 lần không nhân đôi; JE đúng
-[TODO] M8-T04 | Asset Movement (điều chuyển site/người giữ) + ledger sự kiện | T01 | | lịch sử không sửa được; quyền theo site
-[TODO] M8-T05 | Asset Maintenance, Repair, Value Adjustment | T01,T03 | | sửa chữa vốn hóa điều chỉnh lịch khấu hao đúng
-[TODO] M8-T06 | Thanh lý/bán tài sản + lãi/lỗ | T03 | §4.9 | JE cân; lãi/lỗ đúng ví dụ tính tay
-[TODO] M8-T07 | UI Tài sản (list/detail/timeline/schedule), kiểm kê tài sản (Asset Stocktake) | M2,T01-T06 | §5 | E2E mua → khấu hao → thanh lý
-[TODO] M8-T08 | Phiếu bàn giao tài sản (child table, ký xác nhận) | T04 | | docstatus hoạt động; sinh Asset Movement khi submit
+[DONE] M8-T01 | Asset Category, Asset DocType + vòng đời (draft → submitted → in_use → disposed) | M3,M4 | §4.9 | submit ghi nhận tài sản (Dr Fixed Asset / Cr Payable hoặc từ Purchase Invoice)
+[DONE] M8-T02 | Depreciation engine thuần | M0 | §4.9 | T-DEP-1/2/3; property: Σ=cost-salvage, NBV≥salvage
+[DONE] M8-T03 | Depreciation schedule + job post idempotent | T02,M3 | §4.9 | chạy 2 lần không nhân đôi; JE đúng
+[DONE] M8-T04 | Asset Movement (điều chuyển site/người giữ) + ledger sự kiện | T01 | | lịch sử không sửa được; quyền theo site
+[DONE] M8-T05 | Asset Maintenance, Repair, Value Adjustment | T01,T03 | | sửa chữa vốn hóa điều chỉnh lịch khấu hao đúng
+[DONE] M8-T06 | Thanh lý/bán tài sản + lãi/lỗ | T03 | §4.9 | JE cân; lãi/lỗ đúng ví dụ tính tay
+[DONE] M8-T07 | UI Tài sản (list/detail/timeline/schedule), kiểm kê tài sản (Asset Stocktake) | M2,T01-T06 | §5 | E2E mua → khấu hao → thanh lý
+[DONE] M8-T08 | Phiếu bàn giao tài sản (child table, ký xác nhận) | T04 | | docstatus hoạt động; sinh Asset Movement khi submit
 
 ## M9: Báo cáo tài chính, in ấn, import/export
-M9-T01 | P&L, Balance Sheet, Cash Flow (từ projection) | M3-T08 | | BS cân; P&L khớp GL; đối soát tự động
-M9-T02 | Report builder cơ bản (chọn cột, filter, group by, lưu view) | M2-T03 | | lưu và mở lại view; export CSV
-M9-T03 | Print format + PDF (Playwright) với template theo DocType | M2 | | PDF hóa đơn đúng số; letterhead theo company
-M9-T04 | Data import (CSV/XLSX) dry-run + báo lỗi từng dòng + COPY batch | M1 | | 50k dòng import < 60s; dòng lỗi không làm hỏng dòng đúng
-M9-T05 | Dashboard/Number card/Chart theo vai trò | M2 | | số liệu từ API; không mock
+[DOING] M9-T01 | P&L, Balance Sheet, Cash Flow (từ projection) | M3-T08 | | BS cân; P&L khớp GL; đối soát tự động
+[DOING] M9-T02 | Report builder cơ bản (chọn cột, filter, group by, lưu view) | M2-T03 | | lưu và mở lại view; export CSV
+[DOING] M9-T03 | Print format + PDF (Playwright) với template theo DocType | M2 | | PDF hóa đơn đúng số; letterhead theo company
+[DOING] M9-T04 | Data import (CSV/XLSX) dry-run + báo lỗi từng dòng + COPY batch | M1 | | 50k dòng import < 60s; dòng lỗi không làm hỏng dòng đúng
+[DOING] M9-T05 | Dashboard/Number card/Chart theo vai trò | M2 | | số liệu từ API; không mock
 
 ## M10: Nền tảng vận hành, AI, hoàn thiện
 M10-T01 | Auth đầy đủ: 2FA, API key, rate limit, webhook HMAC | M0-T04 | |

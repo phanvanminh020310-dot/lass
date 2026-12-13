@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  BarChart3,
   BookOpen,
   Box,
   CreditCard,
@@ -52,6 +53,13 @@ export function ErpShell({
         label: "Không gian làm việc",
         href: "/",
         icon: <LayoutDashboard className="h-4 w-4" />,
+        group: "Tổng quan",
+      },
+      {
+        id: "dashboard",
+        label: "Dashboard điều hành",
+        href: "/dashboard",
+        icon: <BarChart3 className="h-4 w-4" />,
         group: "Tổng quan",
       },
       {

@@ -66,6 +66,15 @@ export {
   postDueDepreciations,
   submitAsset,
 } from "./assets/asset-service.js";
+export { importItemsCsvBatch } from "./reports/data-import.js";
+export type { BatchItemImportResult, ImportItemRowError } from "./reports/data-import.js";
+export { getFinancialStatements } from "./reports/financial-statements.js";
+export type {
+  BalanceSheetReport,
+  CashFlowReport,
+  FinancialStatementLine,
+  ProfitAndLossReport,
+} from "./reports/financial-statements.js";
 export { assertValidTenantId, createDb, inTenantTransaction, withTenant } from "./client.js";
 export type { LassDatabase, LassTransaction } from "./client.js";
 export { recordAuditLog } from "./kernel/audit.js";
