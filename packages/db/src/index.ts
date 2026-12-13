@@ -28,6 +28,13 @@ export type {
 export { convertUomQty, lookupItemPrice } from "./invoicing/catalog.js";
 export { cancelInvoice, createInvoice, submitInvoice } from "./invoicing/invoice-service.js";
 export type { CreateInvoiceLineInput, CreateInvoiceParams } from "./invoicing/invoice-service.js";
+export {
+  billCommercialOrder,
+  convertCommercialOrder,
+  createCommercialOrder,
+  fulfillOrderStock,
+} from "./orders/order-service.js";
+export type { CommercialOrderType, CreateOrderLineInput } from "./orders/order-service.js";
 export { createAndSubmitPayment, getInvoiceOutstanding } from "./payments/payment-service.js";
 export type { SubmitPaymentParams } from "./payments/payment-service.js";
 export {

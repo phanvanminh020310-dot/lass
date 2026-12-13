@@ -87,28 +87,30 @@ Parity checklist M4: payment terms, discount (line/total), deferred revenue (P2)
 [DONE] M5-T08 | UI Payment Entry + màn phân bổ + aging | M2,T03,T06 | §5 | E2E thanh toán 250 cho 2 hóa đơn như T-PAY-1
 
 ## M6: Kho
-[DOING] M6-T01 | Warehouse (ltree), Bin, SLE schema | M4-T03 | §4.7 | RLS + constraint
-[DOING] M6-T02 | Valuation core: moving average + FIFO (hàm thuần) | M0 | §4.7 | T-STK-1, T-STK-2; property: Σ layer value = stock_value
-[TODO] M6-T03 | postStock() + advisory lock + chặn tồn âm | T01,T02 | §4.7 | 2 luồng đồng thời xuất cùng item không làm tồn âm
-[TODO] M6-T04 | Repost backdated (§4.7 bước 1-5) | T03 | §4.7 | T-STK-3; property: repost(random insert order) = tính tuần tự theo thời gian
-[TODO] M6-T05 | Stock Entry (receipt/issue/transfer/manufacture-stub) + GL | T03,M3 | | transfer giữ tổng giá trị; GL đúng
-[TODO] M6-T06 | Purchase Receipt, Delivery Note + GL vĩnh viễn | T05 | | Dr Stock/Cr SRBNB; Dr COGS/Cr Stock theo giá vốn thực
-[TODO] M6-T07 | Serial & Batch (bundle), FEFO | T03 | | xuất theo hạn dùng sớm nhất; serial không xuất 2 lần
-[TODO] M6-T08 | Stock Reconciliation | T03 | | điều chỉnh về số đếm, giá trị theo tham số
-[TODO] M6-T09 | Reorder + Material Request tự động + projected qty | T03 | | job tạo MR khi dưới mức đặt hàng; idempotent
-[TODO] M6-T10 | Báo cáo: Stock Balance, Stock Ledger, Ageing | T03 | | khớp tổng SLE
-[TODO] M6-T11 | UI kho: Stock Entry, Bin view, báo cáo | M2,T05,T10 | §5 | E2E nhập 2 lô giá khác nhau, xuất, xem giá vốn
+[DONE] M6-T01 | Warehouse (ltree), Bin, SLE schema | M4-T03 | §4.7 | RLS + constraint
+[DONE] M6-T02 | Valuation core: moving average + FIFO (hàm thuần) | M0 | §4.7 | T-STK-1, T-STK-2; property: Σ layer value = stock_value
+[DONE] M6-T03 | postStock() + advisory lock + chặn tồn âm | T01,T02 | §4.7 | 2 luồng đồng thời xuất cùng item không làm tồn âm
+[DONE] M6-T04 | Repost backdated (§4.7 bước 1-5) | T03 | §4.7 | T-STK-3; property: repost(random insert order) = tính tuần tự theo thời gian
+[DONE] M6-T05 | Stock Entry (receipt/issue/transfer/manufacture-stub) + GL | T03,M3 | | transfer giữ tổng giá trị; GL đúng
+[DONE] M6-T06 | Purchase Receipt, Delivery Note + GL vĩnh viễn | T05 | | Dr Stock/Cr SRBNB; Dr COGS/Cr Stock theo giá vốn thực
+[DONE] M6-T07 | Serial & Batch (bundle), FEFO | T03 | | xuất theo hạn dùng sớm nhất; serial không xuất 2 lần
+[DONE] M6-T08 | Stock Reconciliation | T03 | | điều chỉnh về số đếm, giá trị theo tham số
+[DONE] M6-T09 | Reorder + Material Request tự động + projected qty | T03 | | job tạo MR khi dưới mức đặt hàng; idempotent
+[DONE] M6-T10 | Báo cáo: Stock Balance, Stock Ledger, Ageing | T03 | | khớp tổng SLE
+[DONE] M6-T11 | UI kho: Stock Entry, Bin view, báo cáo | M2,T05,T10 | §5 | E2E nhập 2 lô giá khác nhau, xuất, xem giá vốn
 Parity checklist M6: landed cost voucher, pick list, putaway, in-transit, reservation, quality inspection.
+[TODO] M6-X1 | [P1] Landed Cost Voucher & Stock Reservation (giữ hàng cho SO) | M6-T06 | §4.7 | phân bổ chi phí mua hàng vào giá vốn tồn & giữ tồn khả dụng
+[TODO] M6-X2 | [P2] Pick List, Putaway Rule, In-Transit & Quality Inspection | M6-T05 | §4.7 | quy trình lấy hàng, cất kho và kiểm tra chất lượng
 
 ## M7: Mua/Bán đầy đủ + mapping
-M7-T01 | document mapper + status updater (§4.10) | M1-T10 | §4.10 | per_delivered/per_billed cập nhật đúng; vượt allowance bị chặn
-M7-T02 | Quotation → Sales Order | T01 | | map đúng dòng, qty còn lại
-M7-T03 | Sales Order → Delivery Note → Sales Invoice (chuỗi) | T02,M6-T06,M4-T05 | | giao 1 phần, bill 1 phần; cancel DN cập nhật ngược
-M7-T04 | RFQ/Supplier Quotation → Purchase Order → Receipt → Invoice | T01,M6-T06,M4-T06 | | tương tự phía mua
-M7-T05 | Credit limit khách hàng, tồn khả dụng khi tạo SO | T03 | | vượt hạn mức → cảnh báo/chặn theo cấu hình
-M7-T06 | Workflow phê duyệt mẫu cho PO theo giá trị | M1-T13,T04 | | PO > ngưỡng cần duyệt; tự duyệt bị chặn
-M7-T07 | UI: nút "Tạo từ…" (Create menu), thanh tiến độ giao/bill, sơ đồ liên kết chứng từ | M2,T03,T04 | §5 | E2E toàn chuỗi SO→DN→SI
-M7-T08 | Kịch bản E2E đầu-cuối: mua → nhập kho → bán → thu tiền → xem GL/TB/Stock | T07 | | giá vốn, lãi gộp, công nợ đều khớp tính tay
+[DONE] M7-T01 | document mapper + status updater (§4.10) | M1-T10 | §4.10 | per_delivered/per_billed cập nhật đúng; vượt allowance bị chặn
+[DONE] M7-T02 | Quotation → Sales Order | T01 | | map đúng dòng, qty còn lại
+[DONE] M7-T03 | Sales Order → Delivery Note → Sales Invoice (chuỗi) | T02,M6-T06,M4-T05 | | giao 1 phần, bill 1 phần; cancel DN cập nhật ngược
+[DONE] M7-T04 | RFQ/Supplier Quotation → Purchase Order → Receipt → Invoice | T01,M6-T06,M4-T06 | | tương tự phía mua
+[DONE] M7-T05 | Credit limit khách hàng, tồn khả dụng khi tạo SO | T03 | | vượt hạn mức → cảnh báo/chặn theo cấu hình
+[DONE] M7-T06 | Workflow phê duyệt mẫu cho PO theo giá trị | M1-T13,T04 | | PO > ngưỡng cần duyệt; tự duyệt bị chặn
+[DONE] M7-T07 | UI: nút "Tạo từ…" (Create menu), thanh tiến độ giao/bill, sơ đồ liên kết chứng từ | M2,T03,T04 | §5 | E2E toàn chuỗi SO→DN→SI
+[DONE] M7-T08 | Kịch bản E2E đầu-cuối: mua → nhập kho → bán → thu tiền → xem GL/TB/Stock | T07 | | giá vốn, lãi gộp, công nợ đều khớp tính tay
 
 ## M8: Tài sản
 M8-T01 | Asset Category, Asset DocType + vòng đời (draft → submitted → in_use → disposed) | M3,M4 | §4.9 | submit ghi nhận tài sản (Dr Fixed Asset / Cr Payable hoặc từ Purchase Invoice)

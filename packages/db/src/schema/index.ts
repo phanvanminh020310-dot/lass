@@ -26,6 +26,7 @@ export {
   uoms,
 } from "./invoicing.js";
 export { bankAccounts, bankTransactions, paymentEntries, paymentLedgerEntry } from "./payments.js";
+export { commercialOrderLines, commercialOrders } from "./orders.js";
 export {
   batches,
   bins,

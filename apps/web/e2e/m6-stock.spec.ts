@@ -8,10 +8,32 @@ test("M6-T11: receive 2 batches at different prices (10@100, 10@120), issue 5 ->
   await page.getByTestId("login-submit-btn").click();
   await page.waitForURL(/\/docs\/Asset/);
 
+  // Reconcile WH-HCM to 0 first so the test is 100% idempotent across repeated CI runs
+  const token = await page.evaluate(() => window.localStorage.getItem("lass_auth_token"));
+  const mastersRes = await page.request.get("/api/v1/stock/masters", {
+    headers: { authorization: `Bearer ${token}` },
+  });
+  const masters = (await mastersRes.json()).data as {
+    items: Array<{ id: string; itemCode: string }>;
+    warehouses: Array<{ id: string; code: string }>;
+  };
+  const item = masters.items.find((i) => i.itemCode === "SKU-THEP-01");
+  const whHcmObj = masters.warehouses.find((w) => w.code === "WH-HCM");
+  if (item && whHcmObj) {
+    await page.request.post("/api/v1/stock/entries", {
+      headers: { authorization: `Bearer ${token}` },
+      data: {
+        entryType: "RECONCILIATION",
+        itemId: item.id,
+        targetWarehouseId: whHcmObj.id,
+        qty: "0",
+      },
+    });
+  }
+
   await page.goto("/stock");
   await expect(page.getByTestId("stock-item-select")).toBeVisible();
 
-  // Select WH-HCM (isolated warehouse for clean calculation)
   const whSelect = page.getByTestId("stock-wh-select");
   const whHcm = await whSelect.locator("option", { hasText: "WH-HCM" }).getAttribute("value");
   expect(whHcm).toBeTruthy();

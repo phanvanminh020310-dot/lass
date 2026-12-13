@@ -1,19 +1,16 @@
 # STATE.md
 
 ## Hiện trạng
-- Milestone vừa hoàn tất: **M5: Thanh toán (8/8 task DONE)**
-- Task kế tiếp: **M6: Kho (`M6-T01` → `M6-T11`)**
-- Trạng thái CI (`bash scripts/ci.sh`): **XANH** (`pnpm verify` + 7/7 Playwright E2E full-stack)
+- Milestone vừa hoàn tất: **M7: Mua/Bán đầy đủ + mapping (8/8 task DONE)**
+- Task kế tiếp: **M8: Tài sản (`M8-T01` → `M8-T08`)** — hoàn thiện MVP `M0–M8`!
+- Trạng thái CI (`bash scripts/ci.sh`): **XANH** (`pnpm verify` + 9/9 Playwright E2E full-stack)
 
-## Báo cáo Kiểm toán Milestone M5 (§9 K1–K6)
-### 1. Đã hoàn thành (8/8 task M5)
-- **M5-T01:** `payment_ledger_entry` append-only (trigger PostgreSQL chặn `UPDATE`/`DELETE`, RLS) gắn đồng bộ với `submitInvoice`/`cancelInvoice`; `getInvoiceOutstanding()` = `Σ amount` theo `against_voucher_id`.
-- **M5-T02:** `allocatePaymentAutomatically()` sắp theo `due_date` tăng dần → `posting_date`; đạt **T-PAY-1** (`A=100, B=150 còn 50`) + property test **1000 mẫu** (`Σ phân bổ ≤ số tiền thanh toán`, không vượt outstanding).
-- **M5-T03 & M5-T04:** `createAndSubmitPayment` (`RECEIVE`/`PAY`/`TRANSFER`) + GL cân + PLE cùng transaction; `cancelPaymentEntry` đảo cả GL lẫn PLE mở lại outstanding; `reconcileAdvancePayment` / `unreconcilePaymentAllocation` xử lý tạm ứng & hoàn phân bổ từng phần.
-- **M5-T05:** `calculateExchangeGainLoss` + ghi nhận lãi/lỗ tỷ giá vào TK `515` (`Exchange Gain/Loss`) trên hóa đơn đa tiền tệ (100 USD @ 25,000 → thanh toán @ 25,400 = lãi 40,000 VND, TB cân đối).
-- **M5-T06:** `getAgingReport` phân loại bucket `0-30 / 31-60 / 61-90 / 90+` khớp tuyệt đối PLE outstanding.
-- **M5-T07:** `bank_accounts`, `bank_transactions`, `parseBankStatementCsv` (dry-run báo lỗi từng dòng), `suggestBankMatches` (chấm điểm theo số tiền + ngày + tham chiếu), API `POST /api/v1/payments/bank-csv/dry-run`.
-- **M5-T08:** API `/api/v1/payments/*` + UI Linear `/payments` (Payment Entry + phân bổ tự động + thẻ tuổi nợ AR/AP) + Playwright E2E chạy trọn vẹn kịch bản **T-PAY-1**.
+## Báo cáo Kiểm toán Milestone M7 (§9 K1–K6)
+### 1. Đã hoàn thành (8/8 task M7)
+- **M7-T01:** Pure `mapDocument()`, `assertWithinAllowance()` (chặn vượt `allowance%`), `computeProgressPercent()` (`per_delivered`/`per_received`/`per_billed`).
+- **M7-T02..M7-T04:** Migration `0017_orders_fulfillment.sql` (`commercial_orders`, `commercial_order_lines`, RLS), chuyển đổi `Quotation → SO`, `RFQ → PO`, thực hiện kho `fulfillOrderStock` (`DN`/`PR` từng phần) và xuất hóa đơn `billCommercialOrder` (`SI`/`PI`) đồng bộ `document_link` trong cùng transaction.
+- **M7-T05 & M7-T06:** Kiểm tra `credit_limit` khách hàng chặn SO vượt hạn mức; `buildPurchaseOrderApprovalWorkflow(threshold)` chặn ghi sổ trực tiếp khi PO > ngưỡng và chặn tự phê duyệt (`disallowSelfApproval: true`).
+- **M7-T07 & M7-T08:** API `/api/v1/orders/*` + UI Linear `/orders` (nút `"Tạo từ…"`, tiến độ `%`, số liên kết) + **kịch bản đầu-cuối** (Integration test + Playwright E2E): mua `10@100` → nhập kho → bán `6@180` → thu tiền `1080` → đối chiếu giá vốn `600`, lãi gộp `480`, tồn kho `4@400`, công nợ `0`, Trial Balance cân đối tuyệt đối!
 
 ### 2. Bước kế tiếp
-- Toàn bộ **M0 → M5** đã XANH trên PostgreSQL 16.6 thật + Playwright Chromium và push lên `origin/main`. Sẵn sàng đi tiếp **M6 (Kho: Warehouse `ltree`, Bin, SLE, Valuation Moving Average & FIFO `T-STK-1`/`T-STK-2`, `postStock` + advisory lock chặn tồn âm, Backdated Repost `T-STK-3`, Stock Entry / Purchase Receipt / Delivery Note + GL vĩnh viễn, Serial & Batch FEFO, Stock Reconciliation, Reorder MR, UI Kho + E2E)**.
+- Toàn bộ **M0 → M7** đã XANH và push lên `origin/main`. Sẵn sàng triển khai **M8 (Tài sản: Asset Category/Asset lifecycle, Depreciation Engine `T-DEP-1/2/3`, Depreciation Schedule & idempotent job post JE, Asset Movement, Maintenance/Repair/Value Adjustment, Thanh lý + lãi/lỗ, Phiếu bàn giao tài sản, UI Tài sản & Kiểm kê + E2E)**!

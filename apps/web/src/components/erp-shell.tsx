@@ -13,6 +13,7 @@ import {
   LogOut,
   Package,
   Plus,
+  ShoppingCart,
   Sparkles,
   Warehouse,
 } from "lucide-react";
@@ -72,6 +73,13 @@ export function ErpShell({
         label: "Hàng hóa",
         href: "/docs/Item",
         icon: <Package className="h-4 w-4" />,
+        group: "Nghiệp vụ",
+      },
+      {
+        id: "orders",
+        label: "Đơn mua / bán",
+        href: "/orders",
+        icon: <ShoppingCart className="h-4 w-4" />,
         group: "Nghiệp vụ",
       },
       {

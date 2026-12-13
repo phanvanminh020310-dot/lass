@@ -32,6 +32,19 @@ export type {
 export { buildAmendmentName, formatSeriesName, parseNamingPattern } from "./naming/pattern.js";
 export type { NamingPatternContext, ParsedNamingPattern } from "./naming/pattern.js";
 export {
+  assertWithinAllowance,
+  buildPurchaseOrderApprovalWorkflow,
+  computeProgressPercent,
+  mapDocument,
+} from "./orders/mapper.js";
+export type {
+  MappedTargetDoc,
+  MappedTargetLine,
+  OrderDocType,
+  SourceOrderDoc,
+  SourceOrderLine,
+} from "./orders/mapper.js";
+export {
   PERMISSION_ACTIONS,
   computeCollectionPermissions,
   computeDocumentPermissions,
