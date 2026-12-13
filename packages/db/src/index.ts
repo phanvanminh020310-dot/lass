@@ -7,6 +7,13 @@ export type { RecordAuditParams } from "./kernel/audit.js";
 export { syncChildRows } from "./kernel/child-table.js";
 export type { IncomingChildRow, PersistedChildRow } from "./kernel/child-table.js";
 export {
+  assertSafeCustomFieldname,
+  customFieldIndexName,
+  queryByCustomField,
+  registerCustomField,
+} from "./kernel/custom-fields.js";
+export type { RegisterCustomFieldParams } from "./kernel/custom-fields.js";
+export {
   assertNoActiveLinkedDocuments,
   createDocumentLink,
   findActiveLinkedDocuments,

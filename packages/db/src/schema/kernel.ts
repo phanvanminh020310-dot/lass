@@ -157,3 +157,23 @@ export const workflowTasks = pgTable("workflow_tasks", {
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
+
+export const customFieldDefs = pgTable(
+  "custom_field_defs",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "restrict" }),
+    doctype: text("doctype").notNull(),
+    fieldname: text("fieldname").notNull(),
+    label: text("label").notNull(),
+    fieldtype: text("fieldtype").notNull(),
+    searchable: boolean("searchable").notNull().default(false),
+    indexName: text("index_name"),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (table) => [
+    unique("custom_field_defs_unique").on(table.tenantId, table.doctype, table.fieldname),
+  ],
+);
