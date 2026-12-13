@@ -7,9 +7,11 @@ import {
   type ZodTypeProvider,
 } from "fastify-type-provider-zod";
 import { z, ZodError } from "zod";
+import { DomainError } from "@lass/core";
 import { companies, inTenantTransaction, type LassDatabase } from "@lass/db";
 import { extractBearerToken, verifyAuthToken, type AuthContext } from "./auth.js";
-import { AppError, err, formatZodFields, ok } from "./errors.js";
+import { AppError, err, formatZodFields, HTTP_STATUS_BY_CODE, ok } from "./errors.js";
+import { registerKernelDocsRoutes } from "./kernel/docs-routes.js";
 
 declare module "fastify" {
   interface FastifyRequest {
@@ -55,6 +57,11 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   app.setErrorHandler((error, _req, reply) => {
     if (error instanceof AppError) {
       return reply.status(error.statusCode).send(err(error.code, error.message, error.fields));
+    }
+    if (error instanceof DomainError) {
+      return reply
+        .status(HTTP_STATUS_BY_CODE[error.code])
+        .send(err(error.code, error.message, error.fields));
     }
     if (error instanceof ZodError) {
       return reply
@@ -113,6 +120,8 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     );
     return ok(rows);
   });
+
+  registerKernelDocsRoutes(app, options.db, requireAuth);
 
   return app;
 }

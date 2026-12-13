@@ -79,10 +79,12 @@ async function startFromAdminUrl(adminUrl: string): Promise<TestPostgresHandle> 
 
   const connectionString = replaceDatabaseInUrl(adminUrl, databaseName);
   const pool = new Pool({ connectionString });
+  pool.on("error", () => undefined);
   await configureDatabase(pool, databaseName);
 
   const appConnectionString = buildRoleConnectionUrl(connectionString, APP_ROLE, APP_PASSWORD);
   const appPool = new Pool({ connectionString: appConnectionString });
+  appPool.on("error", () => undefined);
 
   return {
     connectionString,
@@ -91,13 +93,9 @@ async function startFromAdminUrl(adminUrl: string): Promise<TestPostgresHandle> 
     appPool,
     databaseName,
     async stop() {
-      await appPool.end();
-      await pool.end();
-      await adminPool.query(
-        `SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = $1 AND pid <> pg_backend_pid()`,
-        [databaseName],
-      );
-      await adminPool.query(`DROP DATABASE IF EXISTS "${databaseName}"`);
+      await appPool.end().catch(() => undefined);
+      await pool.end().catch(() => undefined);
+      await adminPool.query(`DROP DATABASE IF EXISTS "${databaseName}" WITH (FORCE)`);
       await adminPool.end();
     },
   };
