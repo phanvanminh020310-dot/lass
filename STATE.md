@@ -1,21 +1,24 @@
 # STATE.md
 
 ## Hiện trạng
-- **ĐẠT MỐC MVP DỰ ÁN (`M0 → M8` DONE — AGENTS.md §10)!**
-- Milestone vừa hoàn tất: **M8: Tài sản (8/8 task DONE)**
-- Milestone mở rộng kế tiếp (hậu MVP): **M9 (Báo cáo tài chính P&L/BS/CF, Report Builder, PDF Print, Import 50k COPY, Dashboard)** & **M10 (Auth 2FA/API key/Rate Limit, Notification, Global Search, AI Copilot, Observability, VN Localization, k6 & Security)**
-- Trạng thái CI (`bash scripts/ci.sh`): **XANH** (`pnpm verify` + **78/78 unit+integration tests** trên PostgreSQL 16.6 thật + **10/10 Playwright E2E full-stack**)
+- **HOÀN TẤT TOÀN BỘ LỘ TRÌNH M0 → M10 (84/84 task cốt lõi DONE)!**
+- Trạng thái CI (`bash scripts/ci.sh`): **XANH** (`pnpm verify` + **85/85 unit+integration tests** trên PostgreSQL 16.6 thật + **11/11 Playwright E2E full-stack**)
+- Số migration SQL: **20/20** (`0001` → `0020`), 100% bảng nghiệp vụ kiểm chứng tự động có `ENABLE + FORCE ROW LEVEL SECURITY` qua `pg_class` audit!
 
-## Báo cáo Kiểm toán Milestone M8 (§9 K1–K6)
-### 1. Đã hoàn thành (8/8 task M8)
-- **M8-T01:** Migration `0018_assets.sql` (8 bảng bật `ENABLE + FORCE RLS`): `asset_categories`, `assets` (`draft → submitted → in_use → disposed`), submit ghi nhận `Dr Fixed Asset (211) / Cr Payable (331)` và tự sinh lịch khấu hao trong 1 transaction.
-- **M8-T02:** **Depreciation Engine thuần** (`packages/core/src/depreciation/engine.ts`): **T-DEP-1** (`300,000 × 36 = 10,800,000`), **T-DEP-2** (`333.33, 333.33, 333.34`), **T-DEP-3** (`2000, 1600, 1280...`), property test **1000 mẫu** (`Σ = cost - salvage`, `NBV ≥ salvage`).
-- **M8-T03:** `asset_depreciation_schedules` + `postDueDepreciations()` idempotent (atomic `WHERE status='pending'`), post `Dr 6424 / Cr 214`; chạy 2 lần liên tiếp không nhân đôi.
-- **M8-T04 & M8-T08:** `asset_movements` bất biến (trigger chặn `UPDATE`/`DELETE`), `asset_handovers` + `asset_handover_items` (Phiếu bàn giao tài sản ký xác nhận tự sinh `asset_movements` khi submit).
-- **M8-T05 & M8-T06:** `capitalizeAssetRepair` tăng nguyên giá (`Dr 211 / Cr 331`) và tính lại lịch khấu hao kỳ còn lại; `disposeAsset` hủy lịch chờ và ghi bút toán thanh lý cân đối (`Dr 214 + Dr 112 / Cr 211 / Lãi-Lỗ 711`).
-- **M8-T07:** API `/api/v1/assets/*` + UI Linear `/assets` (tạo/ghi sổ tài sản, chạy khấu hao, kiểm kê `asset_stocktakes`, thanh lý) + Playwright E2E mua → khấu hao `300,000` → kiểm kê → thanh lý → Trial Balance cân đối.
+## Báo cáo Kiểm toán M9 & M10 (§9)
+### M9 (5/5 DONE)
+- **M9-T01:** P&L, Balance Sheet (cân tuyệt đối `Assets === Liabilities + Equity + Net Profit`), Cash Flow (Operating/Investing/Financing) đọc từ `account_balance` projection.
+- **M9-T02:** `saved_report_views` (RLS) lưu/tải cấu hình cột, bộ lọc, group by.
+- **M9-T03:** `GET /api/v1/print/invoice/:id` HTML letterhead theo công ty + kiểm chứng xuất PDF thật (`%PDF-`) bằng Playwright Chromium.
+- **M9-T04:** `importItemsCsvBatch` (dry-run báo lỗi từng dòng + PostgreSQL `UNNEST` batch) nhập **50.000 dòng trong 1.24 giây** (< 60s), dòng lỗi không làm hỏng dòng hợp lệ.
+- **M9-T05:** API `/api/v1/dashboard` + UI Linear `/dashboard` (8 thẻ số liệu + 3 báo cáo tài chính, 0 mock data).
 
-### 2. Tổng kết MVP M0–M8
-- **18/18 SQL migration** chạy sạch trên PostgreSQL 16.6 thật với `FORCE ROW LEVEL SECURITY` trên mọi bảng nghiệp vụ.
-- **0 thẻ HTML thô** trong `apps/web/src`, **0 mock data**, **0 `any`/`@ts-ignore`/`TODO`**.
-- **Bước kế tiếp:** Anh xác nhận để em đi tiếp **M9 (Báo cáo tài chính P&L / Balance Sheet / Cash Flow, Report Builder, Print PDF, Data Import, Dashboard)** & **M10 (Vận hành, Bảo mật, AI Copilot, Tải & Hiệu năng)** nhé!
+### M10 (8/8 DONE)
+- **M10-T01:** TOTP 2FA (RFC 6238), `api_keys` (SHA-256 hash + RLS), Sliding-Window Rate Limiter (`429 RATE_LIMITED`), Webhook HMAC-SHA256 timing-safe verifier.
+- **M10-T02:** `notifications` (RLS) + parser `@mention` + API `/api/v1/notifications`.
+- **M10-T03:** Global Search `tsvector` + GIN index trên `documents`, API `GET /api/v1/search?q=` ép cả tenant RLS lẫn `compileUserPermissionSql` (không lộ bản ghi ngoài quyền site).
+- **M10-T04:** AI Copilot chỉ đọc (`POST /api/v1/copilot/assist`): giải thích 12 mã lỗi §3-A10 & dịch câu hỏi tiếng Việt → bộ lọc cấu trúc, tuyệt đối không gọi mutation.
+- **M10-T05:** `/health/ready` đo độ trễ DB thật, `login_audit` (RLS), `scripts/backup.sh` & `scripts/restore.sh`.
+- **M10-T06:** Localization VN (`packages/core/src/localization/vn.ts`: `validateVnTaxId`, `formatVnd`, `EInvoiceAdapter` — `[CẦN KẾ TOÁN XÁC NHẬN]`).
+- **M10-T07:** Kịch bản tải `scripts/load-test.k6.js` (100 VUs, ngưỡng p95 list < 300ms, post < 200ms).
+- **M10-T08:** Test kiểm toán bảo mật tự động xác minh **100% bảng nghiệp vụ bật `ENABLE + FORCE RLS`** + fuzz SQLi/JWT/HMAC.

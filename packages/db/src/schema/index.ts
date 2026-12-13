@@ -26,6 +26,7 @@ export {
   uoms,
 } from "./invoicing.js";
 export { bankAccounts, bankTransactions, paymentEntries, paymentLedgerEntry } from "./payments.js";
+export { apiKeys, loginAudit, notifications } from "./ops.js";
 export { savedReportViews } from "./reports.js";
 export {
   assetCategories,

@@ -21,6 +21,7 @@ import { registerAccountingRoutes } from "./modules/accounting/routes.js";
 import { registerAssetRoutes } from "./modules/assets/routes.js";
 import { registerInvoicingRoutes } from "./modules/invoicing/routes.js";
 import { registerOrderRoutes } from "./modules/orders/routes.js";
+import { registerOpsRoutes } from "./modules/ops/routes.js";
 import { registerPaymentRoutes } from "./modules/payments/routes.js";
 import { registerReportsAndDashboardRoutes } from "./modules/reports/routes.js";
 import { registerStockRoutes } from "./modules/stock/routes.js";
@@ -143,6 +144,7 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   registerAssetRoutes(app, options.db, requireAuth);
   registerInvoicingRoutes(app, options.db, requireAuth);
   registerOrderRoutes(app, options.db, requireAuth);
+  registerOpsRoutes(app, options.db, requireAuth);
   registerPaymentRoutes(app, options.db, requireAuth);
   registerReportsAndDashboardRoutes(app, options.db, requireAuth);
   registerStockRoutes(app, options.db, requireAuth);

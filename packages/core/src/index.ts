@@ -2,8 +2,16 @@ export { prepareBalancedGlEntries } from "./accounting/gl.js";
 export type { GlEntryInput, NormalizedGlEntry } from "./accounting/gl.js";
 export { computeFieldDiff } from "./audit/diff.js";
 export type { FieldDiffEntry, FieldDiffMap } from "./audit/diff.js";
+export {
+  explainDomainError,
+  extractMentions,
+  translateNaturalLanguageToFilter,
+} from "./copilot/assistant.js";
+export type { CopilotFilterSuggestion } from "./copilot/assistant.js";
 export { MoneyDecimal, roundHalfUp, toDecimal, toDecimalString } from "./decimal.js";
 export type { DecimalInput } from "./decimal.js";
+export { formatVnd, validateVnTaxId } from "./localization/vn.js";
+export type { EInvoiceAdapter, EInvoicePayload, VnTaxIdValidation } from "./localization/vn.js";
 export { generateDepreciationSchedule } from "./depreciation/engine.js";
 export type {
   DepreciationMethod,

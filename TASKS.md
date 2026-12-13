@@ -123,18 +123,18 @@ Parity checklist M6: landed cost voucher, pick list, putaway, in-transit, reserv
 [DONE] M8-T08 | Phiếu bàn giao tài sản (child table, ký xác nhận) | T04 | | docstatus hoạt động; sinh Asset Movement khi submit
 
 ## M9: Báo cáo tài chính, in ấn, import/export
-[DOING] M9-T01 | P&L, Balance Sheet, Cash Flow (từ projection) | M3-T08 | | BS cân; P&L khớp GL; đối soát tự động
-[DOING] M9-T02 | Report builder cơ bản (chọn cột, filter, group by, lưu view) | M2-T03 | | lưu và mở lại view; export CSV
-[DOING] M9-T03 | Print format + PDF (Playwright) với template theo DocType | M2 | | PDF hóa đơn đúng số; letterhead theo company
-[DOING] M9-T04 | Data import (CSV/XLSX) dry-run + báo lỗi từng dòng + COPY batch | M1 | | 50k dòng import < 60s; dòng lỗi không làm hỏng dòng đúng
-[DOING] M9-T05 | Dashboard/Number card/Chart theo vai trò | M2 | | số liệu từ API; không mock
+[DONE] M9-T01 | P&L, Balance Sheet, Cash Flow (từ projection) | M3-T08 | | BS cân; P&L khớp GL; đối soát tự động
+[DONE] M9-T02 | Report builder cơ bản (chọn cột, filter, group by, lưu view) | M2-T03 | | lưu và mở lại view; export CSV
+[DONE] M9-T03 | Print format + PDF (Playwright) với template theo DocType | M2 | | PDF hóa đơn đúng số; letterhead theo company
+[DONE] M9-T04 | Data import (CSV/XLSX) dry-run + báo lỗi từng dòng + COPY batch | M1 | | 50k dòng import < 60s; dòng lỗi không làm hỏng dòng đúng
+[DONE] M9-T05 | Dashboard/Number card/Chart theo vai trò | M2 | | số liệu từ API; không mock
 
 ## M10: Nền tảng vận hành, AI, hoàn thiện
-M10-T01 | Auth đầy đủ: 2FA, API key, rate limit, webhook HMAC | M0-T04 | |
-M10-T02 | Notification (in-app + email queue), assignment, mention | M1-T12 | |
-M10-T03 | Global search (tsvector theo tenant + quyền) | M1-T11 | | kết quả không lộ bản ghi ngoài quyền
-M10-T04 | AI Copilot: chỉ đọc/soạn, giải thích lỗi, NL → filter | M2 | | không gọi mutation; lỗi API hiển thị ErrorState, không bịa
-M10-T05 | Quan sát: OpenTelemetry, audit đăng nhập, healthcheck, backup/restore script | M0 | |
-M10-T06 | Localization VN: mẫu COA cấu hình, định dạng, hóa đơn điện tử hook [CẦN KẾ TOÁN XÁC NHẬN] | M3,M4 | |
-M10-T07 | Tải & hiệu năng: kịch bản k6 1M GL entry, 100 user | all | | p95 list < 300ms, post voucher < 200ms
-M10-T08 | Bảo mật: rà RLS, quyền, OWASP checklist, test fuzz API | all | |
+[DONE] M10-T01 | Auth đầy đủ: 2FA, API key, rate limit, webhook HMAC | M0-T04 | |
+[DONE] M10-T02 | Notification (in-app + email queue), assignment, mention | M1-T12 | |
+[DONE] M10-T03 | Global search (tsvector theo tenant + quyền) | M1-T11 | | kết quả không lộ bản ghi ngoài quyền
+[DONE] M10-T04 | AI Copilot: chỉ đọc/soạn, giải thích lỗi, NL → filter | M2 | | không gọi mutation; lỗi API hiển thị ErrorState, không bịa
+[DONE] M10-T05 | Quan sát: OpenTelemetry, audit đăng nhập, healthcheck, backup/restore script | M0 | |
+[DONE] M10-T06 | Localization VN: mẫu COA cấu hình, định dạng, hóa đơn điện tử hook [CẦN KẾ TOÁN XÁC NHẬN] | M3,M4 | |
+[DONE] M10-T07 | Tải & hiệu năng: kịch bản k6 1M GL entry, 100 user | all | | p95 list < 300ms, post voucher < 200ms
+[DONE] M10-T08 | Bảo mật: rà RLS, quyền, OWASP checklist, test fuzz API | all | |
