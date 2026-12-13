@@ -49,7 +49,7 @@ Parity checklist M2: saved views, bulk actions, kanban/calendar view (P1), print
 [TODO] M2-X2 | [P2] Toggle Dark mode theo CSS variables `.dark` và Print preview | M2-T01 | §5 | chuyển theme sáng/tối mượt bằng CSS variables đã khai báo
 
 ## M3: Kế toán nền
-[DOING] M3-T01 | Company, Fiscal Year, Currency, Exchange Rate | M1 | | CRUD + test kỳ không chồng lấp (exclusion constraint)
+[DONE] M3-T01 | Company, Fiscal Year, Currency, Exchange Rate | M1 | | CRUD + test kỳ không chồng lấp (exclusion constraint)
 [TODO] M3-T02 | Chart of Accounts (ltree), loại tài khoản, tài khoản mặc định company, mẫu COA cấu hình | T01 | | thêm/di chuyển nhánh giữ đúng cây; không xóa tài khoản đã có GL
 [TODO] M3-T03 | gl_entry + trigger bất biến + partition + invariant ΣDr=ΣCr tại cuối transaction | T02 | §4.5 | property test 1000 voucher ngẫu nhiên cân; vi phạm → UNBALANCED; UPDATE/DELETE bị chặn
 [TODO] M3-T04 | Hàm `postGL(voucher, entries)` + hủy bằng bút toán đảo + round-off | T03 | §4.5 | test hủy cho tổng bằng 0; chênh 0.01 vào Round Off; 0.02 → UNBALANCED

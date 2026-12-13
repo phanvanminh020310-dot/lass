@@ -1,5 +1,30 @@
 export { and, asc, desc, eq, gt, gte, ilike, inArray, isNull, lt, lte, or, sql } from "drizzle-orm";
 export type { SQL } from "drizzle-orm";
+export {
+  createAccount,
+  createAccountingDimension,
+  createCostCenter,
+  deleteAccount,
+  listAccountsTree,
+  moveAccountSubtree,
+  seedStandardCoa,
+} from "./accounting/coa.js";
+export type { AccountRootType } from "./accounting/coa.js";
+export { postGL, reverseGL, setPeriodLock } from "./accounting/gl-service.js";
+export type { PostGlParams } from "./accounting/gl-service.js";
+export {
+  cancelJournalEntry,
+  createJournalEntry,
+  submitJournalEntry,
+} from "./accounting/journal-entry.js";
+export type { JournalEntryLineInput } from "./accounting/journal-entry.js";
+export { getGeneralLedgerReport, getTrialBalanceReport } from "./accounting/reports.js";
+export type {
+  GeneralLedgerFilter,
+  GeneralLedgerRow,
+  TrialBalanceLine,
+  TrialBalanceReport,
+} from "./accounting/reports.js";
 export { assertValidTenantId, createDb, inTenantTransaction, withTenant } from "./client.js";
 export type { LassDatabase, LassTransaction } from "./client.js";
 export { recordAuditLog } from "./kernel/audit.js";

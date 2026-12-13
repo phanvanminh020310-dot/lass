@@ -1,3 +1,5 @@
+export { prepareBalancedGlEntries } from "./accounting/gl.js";
+export type { GlEntryInput, NormalizedGlEntry } from "./accounting/gl.js";
 export { computeFieldDiff } from "./audit/diff.js";
 export type { FieldDiffEntry, FieldDiffMap } from "./audit/diff.js";
 export { MoneyDecimal, roundHalfUp, toDecimal, toDecimalString } from "./decimal.js";

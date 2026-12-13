@@ -1,4 +1,16 @@
-export { currencies, exchangeRates, fiscalYears } from "./accounting.js";
+export {
+  accountBalance,
+  accountingDimensions,
+  accounts,
+  companyDefaultAccounts,
+  costCenters,
+  currencies,
+  exchangeRates,
+  fiscalYears,
+  glEntry,
+  glEntryStatus,
+  periodLocks,
+} from "./accounting.js";
 export { companies, sites, tenants, users } from "./tenant.js";
 export {
   auditLog,

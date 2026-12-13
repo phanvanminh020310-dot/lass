@@ -1,6 +1,7 @@
 import {
   companies,
   inTenantTransaction,
+  seedStandardCoa,
   sites,
   tenants,
   users,
@@ -143,6 +144,7 @@ export async function seedDev(db: LassDatabase): Promise<SeedDevResult> {
             defaultCurrency: company.defaultCurrency,
           },
         });
+      await seedStandardCoa(tx, DEV_SEED_IDS.tenantId, company.id, company.defaultCurrency);
     }
 
     for (const site of DEV_SITES) {
