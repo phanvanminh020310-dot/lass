@@ -90,6 +90,13 @@ export function ErpShell({
         group: "Nghiệp vụ",
       },
       {
+        id: "assets-module",
+        label: "Quản lý Tài sản",
+        href: "/assets",
+        icon: <Box className="h-4 w-4" />,
+        group: "Nghiệp vụ",
+      },
+      {
         id: "asset",
         label: "Tài sản",
         href: "/docs/Asset",

@@ -113,14 +113,14 @@ Parity checklist M6: landed cost voucher, pick list, putaway, in-transit, reserv
 [DONE] M7-T08 | Kịch bản E2E đầu-cuối: mua → nhập kho → bán → thu tiền → xem GL/TB/Stock | T07 | | giá vốn, lãi gộp, công nợ đều khớp tính tay
 
 ## M8: Tài sản
-M8-T01 | Asset Category, Asset DocType + vòng đời (draft → submitted → in_use → disposed) | M3,M4 | §4.9 | submit ghi nhận tài sản (Dr Fixed Asset / Cr Payable hoặc từ Purchase Invoice)
-M8-T02 | Depreciation engine thuần | M0 | §4.9 | T-DEP-1/2/3; property: Σ=cost-salvage, NBV≥salvage
-M8-T03 | Depreciation schedule + job post idempotent | T02,M3 | §4.9 | chạy 2 lần không nhân đôi; JE đúng
-M8-T04 | Asset Movement (điều chuyển site/người giữ) + ledger sự kiện | T01 | | lịch sử không sửa được; quyền theo site
-M8-T05 | Asset Maintenance, Repair, Value Adjustment | T01,T03 | | sửa chữa vốn hóa điều chỉnh lịch khấu hao đúng
-M8-T06 | Thanh lý/bán tài sản + lãi/lỗ | T03 | §4.9 | JE cân; lãi/lỗ đúng ví dụ tính tay
-M8-T07 | UI Tài sản (list/detail/timeline/schedule), kiểm kê tài sản (Asset Stocktake) | M2,T01-T06 | §5 | E2E mua → khấu hao → thanh lý
-M8-T08 | Phiếu bàn giao tài sản (child table, ký xác nhận) | T04 | | docstatus hoạt động; sinh Asset Movement khi submit
+[DOING] M8-T01 | Asset Category, Asset DocType + vòng đời (draft → submitted → in_use → disposed) | M3,M4 | §4.9 | submit ghi nhận tài sản (Dr Fixed Asset / Cr Payable hoặc từ Purchase Invoice)
+[DOING] M8-T02 | Depreciation engine thuần | M0 | §4.9 | T-DEP-1/2/3; property: Σ=cost-salvage, NBV≥salvage
+[TODO] M8-T03 | Depreciation schedule + job post idempotent | T02,M3 | §4.9 | chạy 2 lần không nhân đôi; JE đúng
+[TODO] M8-T04 | Asset Movement (điều chuyển site/người giữ) + ledger sự kiện | T01 | | lịch sử không sửa được; quyền theo site
+[TODO] M8-T05 | Asset Maintenance, Repair, Value Adjustment | T01,T03 | | sửa chữa vốn hóa điều chỉnh lịch khấu hao đúng
+[TODO] M8-T06 | Thanh lý/bán tài sản + lãi/lỗ | T03 | §4.9 | JE cân; lãi/lỗ đúng ví dụ tính tay
+[TODO] M8-T07 | UI Tài sản (list/detail/timeline/schedule), kiểm kê tài sản (Asset Stocktake) | M2,T01-T06 | §5 | E2E mua → khấu hao → thanh lý
+[TODO] M8-T08 | Phiếu bàn giao tài sản (child table, ký xác nhận) | T04 | | docstatus hoạt động; sinh Asset Movement khi submit
 
 ## M9: Báo cáo tài chính, in ấn, import/export
 M9-T01 | P&L, Balance Sheet, Cash Flow (từ projection) | M3-T08 | | BS cân; P&L khớp GL; đối soát tự động

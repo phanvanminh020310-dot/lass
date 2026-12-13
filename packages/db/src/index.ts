@@ -54,6 +54,18 @@ export {
 export { postStockDocument } from "./stock/stock-documents.js";
 export { postStock } from "./stock/stock-service.js";
 export type { PostStockParams, PostStockResult } from "./stock/stock-service.js";
+export {
+  createAndSubmitAssetHandover,
+  recordAssetMovement,
+  recordAssetStocktake,
+} from "./assets/asset-movements.js";
+export {
+  capitalizeAssetRepair,
+  createAsset,
+  disposeAsset,
+  postDueDepreciations,
+  submitAsset,
+} from "./assets/asset-service.js";
 export { assertValidTenantId, createDb, inTenantTransaction, withTenant } from "./client.js";
 export type { LassDatabase, LassTransaction } from "./client.js";
 export { recordAuditLog } from "./kernel/audit.js";

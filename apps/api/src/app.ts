@@ -18,6 +18,7 @@ import { registerMetaAndLinkRoutes } from "./kernel/meta-link-routes.js";
 import { registerTimelineRoutes } from "./kernel/timeline-routes.js";
 import { registerWorkflowInboxRoutes } from "./kernel/workflow-routes.js";
 import { registerAccountingRoutes } from "./modules/accounting/routes.js";
+import { registerAssetRoutes } from "./modules/assets/routes.js";
 import { registerInvoicingRoutes } from "./modules/invoicing/routes.js";
 import { registerOrderRoutes } from "./modules/orders/routes.js";
 import { registerPaymentRoutes } from "./modules/payments/routes.js";
@@ -138,6 +139,7 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   registerTimelineRoutes(app, options.db, requireAuth);
   registerWorkflowInboxRoutes(app, options.db, requireAuth);
   registerAccountingRoutes(app, options.db, requireAuth);
+  registerAssetRoutes(app, options.db, requireAuth);
   registerInvoicingRoutes(app, options.db, requireAuth);
   registerOrderRoutes(app, options.db, requireAuth);
   registerPaymentRoutes(app, options.db, requireAuth);

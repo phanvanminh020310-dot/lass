@@ -4,6 +4,12 @@ export { computeFieldDiff } from "./audit/diff.js";
 export type { FieldDiffEntry, FieldDiffMap } from "./audit/diff.js";
 export { MoneyDecimal, roundHalfUp, toDecimal, toDecimalString } from "./decimal.js";
 export type { DecimalInput } from "./decimal.js";
+export { generateDepreciationSchedule } from "./depreciation/engine.js";
+export type {
+  DepreciationMethod,
+  DepreciationScheduleInput,
+  DepreciationScheduleRow,
+} from "./depreciation/engine.js";
 export { DOMAIN_ERROR_CODES, DomainError } from "./errors.js";
 export type { DomainErrorCode } from "./errors.js";
 export { LifecycleEngine } from "./lifecycle/engine.js";

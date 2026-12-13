@@ -26,6 +26,16 @@ export {
   uoms,
 } from "./invoicing.js";
 export { bankAccounts, bankTransactions, paymentEntries, paymentLedgerEntry } from "./payments.js";
+export {
+  assetCategories,
+  assetDepreciationSchedules,
+  assetHandoverItems,
+  assetHandovers,
+  assetMovements,
+  assetRepairs,
+  assets,
+  assetStocktakes,
+} from "./assets.js";
 export { commercialOrderLines, commercialOrders } from "./orders.js";
 export {
   batches,
