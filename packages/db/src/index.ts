@@ -23,6 +23,13 @@ export type {
   ListFilterOperator,
 } from "./kernel/list-query.js";
 export { allocateSeriesName } from "./kernel/naming.js";
+export {
+  consumeOutboxIdempotently,
+  createOutboxBoss,
+  dispatchPendingOutbox,
+  enqueueOutboxEvent,
+} from "./kernel/outbox.js";
+export type { EnqueueOutboxParams, OutboxEnvelope } from "./kernel/outbox.js";
 export { compileUserPermissionSql, loadUserPermissions } from "./kernel/user-permissions.js";
 export { getDefaultMigrationsDir, migrateDatabase } from "./migrate.js";
 export * from "./schema/index.js";

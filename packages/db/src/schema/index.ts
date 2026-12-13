@@ -6,5 +6,6 @@ export {
   documents,
   idempotencyKeys,
   namingCounter,
+  outbox,
   userPermissions,
 } from "./kernel.js";

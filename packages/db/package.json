@@ -19,7 +19,8 @@
   "dependencies": {
     "@lass/core": "workspace:*",
     "drizzle-orm": "^0.41.0",
-    "pg": "^8.14.1"
+    "pg": "^8.14.1",
+    "pg-boss": "^10.1.5"
   },
   "devDependencies": {
     "@lass/testkit": "workspace:*",
