@@ -94,3 +94,17 @@ export const userPermissions = pgTable("user_permissions", {
   applyToEmpty: boolean("apply_to_empty").notNull().default(true),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
+
+export const auditLog = pgTable("audit_log", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  tenantId: uuid("tenant_id")
+    .notNull()
+    .references(() => tenants.id, { onDelete: "restrict" }),
+  doctype: text("doctype").notNull(),
+  documentId: uuid("document_id").notNull(),
+  actorId: uuid("actor_id").notNull(),
+  ip: text("ip"),
+  action: text("action").notNull(),
+  diff: jsonb("diff").$type<Record<string, { old: unknown; new: unknown }>>().notNull().default({}),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});

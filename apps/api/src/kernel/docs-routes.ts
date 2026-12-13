@@ -9,6 +9,7 @@ import {
   eq,
   inTenantTransaction,
   loadUserPermissions,
+  recordAuditLog,
   sql,
   type LassDatabase,
 } from "@lass/db";
@@ -154,6 +155,18 @@ export function registerKernelDocsRoutes(
       const patch = patchDocBodySchema.parse(request.body ?? {});
 
       const updated = await inTenantTransaction(db, auth.tenantId, async (tx) => {
+        const beforeRows = await tx
+          .select()
+          .from(documents)
+          .where(
+            and(eq(documents.id, request.params.id), eq(documents.doctype, request.params.doctype)),
+          )
+          .limit(1);
+        const beforeDoc = beforeRows[0];
+        if (!beforeDoc) {
+          throw new AppError("NOT_FOUND", "Không tìm thấy chứng từ yêu cầu.");
+        }
+
         const rows = await tx
           .update(documents)
           .set({
@@ -173,25 +186,25 @@ export function registerKernelDocsRoutes(
           .returning();
 
         const saved = rows[0];
-        if (saved) {
-          return saved;
-        }
-
-        const existing = await tx
-          .select({ id: documents.id })
-          .from(documents)
-          .where(
-            and(eq(documents.id, request.params.id), eq(documents.doctype, request.params.doctype)),
-          )
-          .limit(1);
-
-        if (existing.length > 0) {
+        if (!saved) {
           throw new AppError(
             "CONFLICT",
             "Bản ghi đã bị thay đổi bởi phiên khác. Vui lòng tải lại trước khi lưu.",
           );
         }
-        throw new AppError("NOT_FOUND", "Không tìm thấy chứng từ yêu cầu.");
+
+        await recordAuditLog(tx, {
+          tenantId: auth.tenantId,
+          doctype: request.params.doctype,
+          documentId: saved.id,
+          actorId: auth.userId,
+          ip: request.ip,
+          action: "update",
+          before: { title: beforeDoc.title, data: beforeDoc.data, custom: beforeDoc.custom },
+          after: { title: saved.title, data: saved.data, custom: saved.custom },
+        });
+
+        return saved;
       });
 
       return reply.status(200).header("ETag", `"${updated.version}"`).send(ok(updated));

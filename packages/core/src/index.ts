@@ -1,3 +1,5 @@
+export { computeFieldDiff } from "./audit/diff.js";
+export type { FieldDiffEntry, FieldDiffMap } from "./audit/diff.js";
 export { MoneyDecimal, roundHalfUp, toDecimal, toDecimalString } from "./decimal.js";
 export type { DecimalInput } from "./decimal.js";
 export { DOMAIN_ERROR_CODES, DomainError } from "./errors.js";
