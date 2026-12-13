@@ -16,8 +16,8 @@ Trạng thái: TODO | DOING | DONE | BLOCKED. Mỗi task ≤6 file. "Spec" trỏ
 ## M1: Kernel (metadata, lifecycle, naming, quyền, audit)
 [DONE] M1-T01 | Kiểu meta DocTypeDef/DocField + sinh Zod từ metadata | M0 | §4.1 | snapshot 3 DocType mẫu; fast-check: dữ liệu sinh theo Zod luôn qua validate
 [DONE] M1-T02 | Bảng tra chuyển docstatus + hàm `canTransition` | T01 | §4.2 | test từng ô ma trận (action × docstatus)
-[DOING] M1-T03 | Naming counter + parser pattern + cấp số transactional | M0-T03 | §4.3 | T-NAME: 2 luồng × 50 → 100 tên liên tục, không trùng/hổng; rollback trả số
-[TODO] M1-T04 | Lifecycle engine (save/submit/cancel/amend) với hook registry | T02,T03 | §4.2 | test thứ tự hook; amend đặt tên `-1`,`-2`; sửa field khi docstatus=1 bị chặn trừ allowOnSubmit
+[DONE] M1-T03 | Naming counter + parser pattern + cấp số transactional | M0-T03 | §4.3 | T-NAME: 2 luồng × 50 → 100 tên liên tục, không trùng/hổng; rollback trả số
+[DOING] M1-T04 | Lifecycle engine (save/submit/cancel/amend) với hook registry | T02,T03 | §4.2 | test thứ tự hook; amend đặt tên `-1`,`-2`; sửa field khi docstatus=1 bị chặn trừ allowOnSubmit
 [TODO] M1-T05 | Optimistic lock (version) + Idempotency-Key middleware | T04 | §3-A7,A8 | 2 PATCH đồng thời: 1 thành công, 1 CONFLICT; POST lặp cùng key trả cùng kết quả
 [TODO] M1-T06 | Child table persistence (thay theo id, idx) | T04 | §4.2 | test thêm/sửa/xóa/đổi thứ tự dòng giữ id
 [TODO] M1-T07 | Permission evaluate() thuần: role, permlevel, ifOwner, user permission | T01 | §4.4 | property test ma trận ≥ 1000 mẫu; không vi phạm "không quyền thì không allowed"

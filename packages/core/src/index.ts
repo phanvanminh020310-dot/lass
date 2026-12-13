@@ -1,5 +1,18 @@
 export { MoneyDecimal, roundHalfUp, toDecimal, toDecimalString } from "./decimal.js";
 export type { DecimalInput } from "./decimal.js";
+export { DOMAIN_ERROR_CODES, DomainError } from "./errors.js";
+export type { DomainErrorCode } from "./errors.js";
+export { LifecycleEngine } from "./lifecycle/engine.js";
+export type {
+  LifecycleDocument,
+  LifecycleEngineOptions,
+  LifecycleFieldRule,
+  LifecycleHooks,
+  LifecycleMeta,
+  LifecycleStore,
+  LinkedDocumentRef,
+  OutboxDomainEvent,
+} from "./lifecycle/engine.js";
 export {
   DOCSTATUS,
   DOCSTATUS_ACTIONS,
