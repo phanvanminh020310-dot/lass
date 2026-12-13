@@ -26,6 +26,17 @@ export {
   uoms,
 } from "./invoicing.js";
 export { bankAccounts, bankTransactions, paymentEntries, paymentLedgerEntry } from "./payments.js";
+export {
+  batches,
+  bins,
+  materialRequests,
+  serialNumbers,
+  stockEntries,
+  stockLayers,
+  stockLedgerEntry,
+  stockLedgerRepost,
+  warehouses,
+} from "./stock.js";
 export { companies, sites, tenants, users } from "./tenant.js";
 export {
   auditLog,

@@ -1,10 +1,12 @@
 import {
   companies,
   inTenantTransaction,
+  items,
   seedStandardCoa,
   sites,
   tenants,
   users,
+  warehouses,
   type LassDatabase,
 } from "../src/index.js";
 
@@ -146,6 +148,40 @@ export async function seedDev(db: LassDatabase): Promise<SeedDevResult> {
         });
       await seedStandardCoa(tx, DEV_SEED_IDS.tenantId, company.id, company.defaultCurrency);
     }
+
+    await tx
+      .insert(warehouses)
+      .values([
+        {
+          tenantId: DEV_SEED_IDS.tenantId,
+          companyId: DEV_SEED_IDS.companies.hq,
+          code: "WH-MAIN",
+          name: "Kho trung tâm Hà Nội",
+          path: "WH_MAIN",
+        },
+        {
+          tenantId: DEV_SEED_IDS.tenantId,
+          companyId: DEV_SEED_IDS.companies.hq,
+          code: "WH-HCM",
+          name: "Kho TP. Hồ Chí Minh",
+          path: "WH_HCM",
+        },
+      ])
+      .onConflictDoNothing();
+
+    await tx
+      .insert(items)
+      .values({
+        tenantId: DEV_SEED_IDS.tenantId,
+        itemCode: "SKU-THEP-01",
+        itemName: "Thép cuộn cán nóng",
+        stockUom: "PCS",
+        valuationMethod: "MOVING_AVERAGE",
+        standardRate: "100.0000",
+        reorderLevel: "10.0000",
+        reorderQty: "50.0000",
+      })
+      .onConflictDoNothing();
 
     for (const site of DEV_SITES) {
       await tx

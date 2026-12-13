@@ -77,27 +77,27 @@ Parity checklist M4: payment terms, discount (line/total), deferred revenue (P2)
 [TODO] M4-X2 | [P2] Deferred Revenue/Expense & Dunning nhắc nợ | M4-T05 | §4.6 | phân bổ doanh thu chờ thực hiện và nhắc nợ quá hạn
 
 ## M5: Thanh toán
-[DOING] M5-T01 | payment_ledger_entry + outstanding | M4 | §4.8 | outstanding = Σ theo against_voucher
-[DOING] M5-T02 | Thuật toán phân bổ tự động (due_date tăng dần) | T01 | §4.8 | T-PAY-1; property: Σphân bổ ≤ số tiền thanh toán, không vượt outstanding
-[TODO] M5-T03 | Payment Entry DocType (receive/pay/transfer) + GL | T02,M3 | | submit/cancel cân; cancel mở lại outstanding
-[TODO] M5-T04 | Advance/unallocated + reconcile/unreconcile | T03 | | tạm ứng phân bổ về sau; unreconcile đảo đúng
-[TODO] M5-T05 | Chênh lệch tỷ giá khi phân bổ | T03,M3-T01 | | test 1 ví dụ đa tiền tệ có lãi/lỗ tỷ giá
-[TODO] M5-T06 | Báo cáo AR/AP aging | T01 | | bucket 0-30/31-60/61-90/90+ khớp outstanding
-[TODO] M5-T07 | Bank Account, Bank Transaction, import sao kê CSV, gợi ý khớp tự động | T03 | | khớp theo số tiền+ngày+tham chiếu; dry-run báo lỗi từng dòng
-[TODO] M5-T08 | UI Payment Entry + màn phân bổ + aging | M2,T03,T06 | §5 | E2E thanh toán 250 cho 2 hóa đơn như T-PAY-1
+[DONE] M5-T01 | payment_ledger_entry + outstanding | M4 | §4.8 | outstanding = Σ theo against_voucher
+[DONE] M5-T02 | Thuật toán phân bổ tự động (due_date tăng dần) | T01 | §4.8 | T-PAY-1; property: Σphân bổ ≤ số tiền thanh toán, không vượt outstanding
+[DONE] M5-T03 | Payment Entry DocType (receive/pay/transfer) + GL | T02,M3 | | submit/cancel cân; cancel mở lại outstanding
+[DONE] M5-T04 | Advance/unallocated + reconcile/unreconcile | T03 | | tạm ứng phân bổ về sau; unreconcile đảo đúng
+[DONE] M5-T05 | Chênh lệch tỷ giá khi phân bổ | T03,M3-T01 | | test 1 ví dụ đa tiền tệ có lãi/lỗ tỷ giá
+[DONE] M5-T06 | Báo cáo AR/AP aging | T01 | | bucket 0-30/31-60/61-90/90+ khớp outstanding
+[DONE] M5-T07 | Bank Account, Bank Transaction, import sao kê CSV, gợi ý khớp tự động | T03 | | khớp theo số tiền+ngày+tham chiếu; dry-run báo lỗi từng dòng
+[DONE] M5-T08 | UI Payment Entry + màn phân bổ + aging | M2,T03,T06 | §5 | E2E thanh toán 250 cho 2 hóa đơn như T-PAY-1
 
 ## M6: Kho
-M6-T01 | Warehouse (ltree), Bin, SLE schema | M4-T03 | §4.7 | RLS + constraint
-M6-T02 | Valuation core: moving average + FIFO (hàm thuần) | M0 | §4.7 | T-STK-1, T-STK-2; property: Σ layer value = stock_value
-M6-T03 | postStock() + advisory lock + chặn tồn âm | T01,T02 | §4.7 | 2 luồng đồng thời xuất cùng item không làm tồn âm
-M6-T04 | Repost backdated (§4.7 bước 1-5) | T03 | §4.7 | T-STK-3; property: repost(random insert order) = tính tuần tự theo thời gian
-M6-T05 | Stock Entry (receipt/issue/transfer/manufacture-stub) + GL | T03,M3 | | transfer giữ tổng giá trị; GL đúng
-M6-T06 | Purchase Receipt, Delivery Note + GL vĩnh viễn | T05 | | Dr Stock/Cr SRBNB; Dr COGS/Cr Stock theo giá vốn thực
-M6-T07 | Serial & Batch (bundle), FEFO | T03 | | xuất theo hạn dùng sớm nhất; serial không xuất 2 lần
-M6-T08 | Stock Reconciliation | T03 | | điều chỉnh về số đếm, giá trị theo tham số
-M6-T09 | Reorder + Material Request tự động + projected qty | T03 | | job tạo MR khi dưới mức đặt hàng; idempotent
-M6-T10 | Báo cáo: Stock Balance, Stock Ledger, Ageing | T03 | | khớp tổng SLE
-M6-T11 | UI kho: Stock Entry, Bin view, báo cáo | M2,T05,T10 | §5 | E2E nhập 2 lô giá khác nhau, xuất, xem giá vốn
+[DOING] M6-T01 | Warehouse (ltree), Bin, SLE schema | M4-T03 | §4.7 | RLS + constraint
+[DOING] M6-T02 | Valuation core: moving average + FIFO (hàm thuần) | M0 | §4.7 | T-STK-1, T-STK-2; property: Σ layer value = stock_value
+[TODO] M6-T03 | postStock() + advisory lock + chặn tồn âm | T01,T02 | §4.7 | 2 luồng đồng thời xuất cùng item không làm tồn âm
+[TODO] M6-T04 | Repost backdated (§4.7 bước 1-5) | T03 | §4.7 | T-STK-3; property: repost(random insert order) = tính tuần tự theo thời gian
+[TODO] M6-T05 | Stock Entry (receipt/issue/transfer/manufacture-stub) + GL | T03,M3 | | transfer giữ tổng giá trị; GL đúng
+[TODO] M6-T06 | Purchase Receipt, Delivery Note + GL vĩnh viễn | T05 | | Dr Stock/Cr SRBNB; Dr COGS/Cr Stock theo giá vốn thực
+[TODO] M6-T07 | Serial & Batch (bundle), FEFO | T03 | | xuất theo hạn dùng sớm nhất; serial không xuất 2 lần
+[TODO] M6-T08 | Stock Reconciliation | T03 | | điều chỉnh về số đếm, giá trị theo tham số
+[TODO] M6-T09 | Reorder + Material Request tự động + projected qty | T03 | | job tạo MR khi dưới mức đặt hàng; idempotent
+[TODO] M6-T10 | Báo cáo: Stock Balance, Stock Ledger, Ageing | T03 | | khớp tổng SLE
+[TODO] M6-T11 | UI kho: Stock Entry, Bin view, báo cáo | M2,T05,T10 | §5 | E2E nhập 2 lô giá khác nhau, xuất, xem giá vốn
 Parity checklist M6: landed cost voucher, pick list, putaway, in-transit, reservation, quality inspection.
 
 ## M7: Mua/Bán đầy đủ + mapping

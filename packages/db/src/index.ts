@@ -37,6 +37,16 @@ export {
   unreconcilePaymentAllocation,
 } from "./payments/reconcile-aging.js";
 export type { AgingReportResult } from "./payments/reconcile-aging.js";
+export {
+  getStockBalanceReport,
+  getStockLedgerReport,
+  issueBatchFefo,
+  issueSerialNumbers,
+  runAutoReorderCheck,
+} from "./stock/batch-serial-reorder.js";
+export { postStockDocument } from "./stock/stock-documents.js";
+export { postStock } from "./stock/stock-service.js";
+export type { PostStockParams, PostStockResult } from "./stock/stock-service.js";
 export { assertValidTenantId, createDb, inTenantTransaction, withTenant } from "./client.js";
 export type { LassDatabase, LassTransaction } from "./client.js";
 export { recordAuditLog } from "./kernel/audit.js";

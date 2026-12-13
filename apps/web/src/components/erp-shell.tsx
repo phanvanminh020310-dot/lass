@@ -14,6 +14,7 @@ import {
   Package,
   Plus,
   Sparkles,
+  Warehouse,
 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useMemo, useState, type ReactNode } from "react";
@@ -71,6 +72,13 @@ export function ErpShell({
         label: "Hàng hóa",
         href: "/docs/Item",
         icon: <Package className="h-4 w-4" />,
+        group: "Nghiệp vụ",
+      },
+      {
+        id: "stock",
+        label: "Kho & Định giá",
+        href: "/stock",
+        icon: <Warehouse className="h-4 w-4" />,
         group: "Nghiệp vụ",
       },
       {

@@ -76,6 +76,15 @@ export type {
   PricingRuleDef,
   PricingRuleExplanation,
 } from "./pricing/rules.js";
+export { EMPTY_STOCK_STATE, applyStockMovement, replayStockTimeline } from "./stock/valuation.js";
+export type {
+  ComputedStockEntry,
+  FifoLayer,
+  StockMovementInput,
+  StockTimelineResult,
+  StockValuationState,
+  ValuationMethod,
+} from "./stock/valuation.js";
 export { calculateInvoiceTaxes } from "./tax/engine.js";
 export type {
   ComputedTaxItem,
