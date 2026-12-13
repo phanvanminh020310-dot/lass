@@ -3,46 +3,50 @@ import { z } from "zod";
 import {
   allocateSeriesName,
   and,
-  compileUserPermissionSql,
-  desc,
+  asc,
+  documentChildRows,
   documents,
   eq,
   inTenantTransaction,
   loadUserPermissions,
+  queryDocumentsList,
   recordAuditLog,
-  sql,
+  syncChildRows,
   type LassDatabase,
+  type ListFilterNode,
 } from "@lass/db";
 import { AppError, ok } from "../errors.js";
+import {
+  computeChildGridTotals,
+  computeCollectionPermissionsForAuth,
+  computeDocPermissionsForAuth,
+} from "./doc-helpers.js";
+import { registerKernelDocPatchRoute } from "./docs-patch-route.js";
 import { executeIdempotent } from "./idempotency.js";
+
+const childRowSchema = z.object({
+  id: z.string().uuid().optional(),
+  data: z.record(z.string(), z.unknown()),
+});
 
 const createDocBodySchema = z.object({
   title: z.string().default(""),
-  companyId: z.string().uuid().optional(),
-  siteId: z.string().uuid().optional(),
+  companyId: z.string().uuid().nullable().optional(),
+  siteId: z.string().uuid().nullable().optional(),
   data: z.record(z.string(), z.unknown()).default({}),
   custom: z.record(z.string(), z.unknown()).default({}),
+  items: z.array(childRowSchema).optional(),
 });
 
-const patchDocBodySchema = z.object({
-  title: z.string().optional(),
-  data: z.record(z.string(), z.unknown()).optional(),
-  custom: z.record(z.string(), z.unknown()).optional(),
+const listQuerySchema = z.object({
+  search: z.string().optional(),
+  docstatus: z.coerce.number().int().min(0).max(2).optional(),
+  siteId: z.string().uuid().optional(),
+  companyId: z.string().uuid().optional(),
+  sortDir: z.enum(["asc", "desc"]).optional(),
+  limit: z.coerce.number().int().min(1).max(100).optional(),
+  cursor: z.string().optional(),
 });
-
-export function parseIfMatchVersion(header: string | undefined): number {
-  if (!header) {
-    throw new AppError(
-      "VALIDATION",
-      "Thiếu header If-Match để kiểm tra phiên bản (optimistic lock).",
-    );
-  }
-  const cleaned = header.trim().replace(/^W\//, "").replace(/^"|"$/g, "");
-  if (!/^\d+$/.test(cleaned)) {
-    throw new AppError("VALIDATION", `Header If-Match không hợp lệ: "${header}".`);
-  }
-  return Number.parseInt(cleaned, 10);
-}
 
 export function registerKernelDocsRoutes(
   app: FastifyInstance,
@@ -54,9 +58,7 @@ export function registerKernelDocsRoutes(
     { preHandler: requireAuth },
     async (request, reply) => {
       const auth = request.auth;
-      if (!auth) {
-        throw new AppError("UNAUTHORIZED", "Phiên đăng nhập không hợp lệ.");
-      }
+      if (!auth) throw new AppError("UNAUTHORIZED", "Phiên đăng nhập không hợp lệ.");
 
       const body = createDocBodySchema.parse(request.body ?? {});
       const doctype = request.params.doctype;
@@ -75,6 +77,7 @@ export function registerKernelDocsRoutes(
             route: `/api/v1/docs/${doctype}`,
           },
           async () => {
+            const userPerms = await loadUserPermissions(tx, auth.userId);
             const prefix =
               doctype
                 .toUpperCase()
@@ -96,11 +99,39 @@ export function registerKernelDocsRoutes(
                 custom: body.custom,
               })
               .returning();
+            if (!created) throw new AppError("INTERNAL", "Không thể tạo chứng từ mới.");
 
-            if (!created) {
-              throw new AppError("INTERNAL", "Không thể tạo chứng từ mới.");
-            }
-            return { statusCode: 201, body: ok(created) };
+            const persistedItems = body.items
+              ? await syncChildRows(tx, {
+                  tenantId: auth.tenantId,
+                  parentId: created.id,
+                  parentField: "items",
+                  rows: body.items,
+                })
+              : [];
+
+            const serverTotals = computeChildGridTotals(persistedItems);
+
+            await recordAuditLog(tx, {
+              tenantId: auth.tenantId,
+              doctype,
+              documentId: created.id,
+              actorId: auth.userId,
+              ip: request.ip,
+              action: "create",
+              before: {},
+              after: { name: created.name, title: created.title },
+            });
+
+            return {
+              statusCode: 201,
+              body: ok({
+                ...created,
+                items: persistedItems,
+                serverTotals,
+                permissions: computeDocPermissionsForAuth(auth, doctype, userPerms, created),
+              }),
+            };
           },
         ),
       );
@@ -114,100 +145,86 @@ export function registerKernelDocsRoutes(
     { preHandler: requireAuth },
     async (request) => {
       const auth = request.auth;
-      if (!auth) {
-        throw new AppError("UNAUTHORIZED", "Phiên đăng nhập không hợp lệ.");
+      if (!auth) throw new AppError("UNAUTHORIZED", "Phiên đăng nhập không hợp lệ.");
+
+      const q = listQuerySchema.parse(request.query ?? {});
+      const doctype = request.params.doctype;
+      const conditions: ListFilterNode[] = [];
+      if (q.docstatus !== undefined) {
+        conditions.push({ field: "docstatus", operator: "eq", value: q.docstatus });
+      }
+      if (q.siteId !== undefined) {
+        conditions.push({ field: "siteId", operator: "eq", value: q.siteId });
+      }
+      if (q.companyId !== undefined) {
+        conditions.push({ field: "companyId", operator: "eq", value: q.companyId });
       }
 
-      const rows = await inTenantTransaction(db, auth.tenantId, async (tx) => {
+      const payload = await inTenantTransaction(db, auth.tenantId, async (tx) => {
         const userPerms = await loadUserPermissions(tx, auth.userId);
-        const permCondition = compileUserPermissionSql(userPerms, {
-          Company: documents.companyId,
-          Site: documents.siteId,
+        const page = await queryDocumentsList(tx, {
+          doctype,
+          filter: conditions.length > 0 ? { op: "and", conditions } : undefined,
+          search: q.search,
+          sortDir: q.sortDir,
+          limit: q.limit ?? 50,
+          cursor: q.cursor,
+          userPermissions: userPerms,
         });
-        const whereClause = permCondition
-          ? and(eq(documents.doctype, request.params.doctype), permCondition)
-          : eq(documents.doctype, request.params.doctype);
 
-        return tx
-          .select()
-          .from(documents)
-          .where(whereClause)
-          .orderBy(desc(documents.createdAt), desc(documents.id))
-          .limit(50);
+        return {
+          items: page.items.map((doc) => ({
+            ...doc,
+            permissions: computeDocPermissionsForAuth(auth, doctype, userPerms, doc),
+          })),
+          meta: {
+            nextCursor: page.nextCursor,
+            hasMore: page.hasMore,
+            permissions: computeCollectionPermissionsForAuth(auth, doctype, userPerms),
+          },
+        };
       });
 
-      return ok(rows);
+      return ok(payload.items, payload.meta);
     },
   );
 
-  app.patch<{ Params: { doctype: string; id: string } }>(
+  app.get<{ Params: { doctype: string; id: string } }>(
     "/api/v1/docs/:doctype/:id",
     { preHandler: requireAuth },
-    async (request, reply) => {
+    async (request) => {
       const auth = request.auth;
-      if (!auth) {
-        throw new AppError("UNAUTHORIZED", "Phiên đăng nhập không hợp lệ.");
-      }
+      if (!auth) throw new AppError("UNAUTHORIZED", "Phiên đăng nhập không hợp lệ.");
 
-      const expectedVersion = parseIfMatchVersion(
-        typeof request.headers["if-match"] === "string" ? request.headers["if-match"] : undefined,
-      );
-      const patch = patchDocBodySchema.parse(request.body ?? {});
-
-      const updated = await inTenantTransaction(db, auth.tenantId, async (tx) => {
-        const beforeRows = await tx
+      const { doctype, id } = request.params;
+      const detail = await inTenantTransaction(db, auth.tenantId, async (tx) => {
+        const [doc] = await tx
           .select()
           .from(documents)
-          .where(
-            and(eq(documents.id, request.params.id), eq(documents.doctype, request.params.doctype)),
-          )
+          .where(and(eq(documents.id, id), eq(documents.doctype, doctype)))
           .limit(1);
-        const beforeDoc = beforeRows[0];
-        if (!beforeDoc) {
-          throw new AppError("NOT_FOUND", "Không tìm thấy chứng từ yêu cầu.");
-        }
+        if (!doc) throw new AppError("NOT_FOUND", "Không tìm thấy chứng từ yêu cầu.");
 
-        const rows = await tx
-          .update(documents)
-          .set({
-            ...(patch.title !== undefined ? { title: patch.title } : {}),
-            ...(patch.data !== undefined ? { data: patch.data } : {}),
-            ...(patch.custom !== undefined ? { custom: patch.custom } : {}),
-            version: sql`${documents.version} + 1`,
-            updatedAt: new Date(),
-          })
+        const userPerms = await loadUserPermissions(tx, auth.userId);
+        const items = await tx
+          .select()
+          .from(documentChildRows)
           .where(
-            and(
-              eq(documents.id, request.params.id),
-              eq(documents.doctype, request.params.doctype),
-              eq(documents.version, expectedVersion),
-            ),
+            and(eq(documentChildRows.parentId, id), eq(documentChildRows.parentField, "items")),
           )
-          .returning();
+          .orderBy(asc(documentChildRows.idx));
 
-        const saved = rows[0];
-        if (!saved) {
-          throw new AppError(
-            "CONFLICT",
-            "Bản ghi đã bị thay đổi bởi phiên khác. Vui lòng tải lại trước khi lưu.",
-          );
-        }
-
-        await recordAuditLog(tx, {
-          tenantId: auth.tenantId,
-          doctype: request.params.doctype,
-          documentId: saved.id,
-          actorId: auth.userId,
-          ip: request.ip,
-          action: "update",
-          before: { title: beforeDoc.title, data: beforeDoc.data, custom: beforeDoc.custom },
-          after: { title: saved.title, data: saved.data, custom: saved.custom },
-        });
-
-        return saved;
+        return {
+          ...doc,
+          items,
+          serverTotals: computeChildGridTotals(items),
+          permissions: computeDocPermissionsForAuth(auth, doctype, userPerms, doc),
+        };
       });
 
-      return reply.status(200).header("ETag", `"${updated.version}"`).send(ok(updated));
+      return ok(detail);
     },
   );
+
+  registerKernelDocPatchRoute(app, db, requireAuth);
 }

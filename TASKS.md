@@ -30,20 +30,20 @@ Trạng thái: TODO | DOING | DONE | BLOCKED. Mỗi task ≤6 file. "Spec" trỏ
 [DONE] M1-T14 | Custom field JSONB + index biểu thức | T01 | §3-A4 | thêm field tùy biến, lọc theo nó dùng index (kiểm EXPLAIN trong test)
 Parity checklist M1: copy/duplicate, rename/merge, comment/assign/share/tag, attachment, import dry-run, versioning metadata.
 [TODO] M1-X1 | [P1] Copy/Duplicate document & Rename/Merge master data API | M1-T04 | §4.2 | copy bỏ field noCopy; rename giữ toàn vẹn khóa ngoại
-[TODO] M1-X2 | [P1] Comment, Assignment, Share, Tag & Attachment tables + API (gắn M2-T08) | M1-T09 | §4.11 | CRUD + RLS theo (doctype, document_id)
+[DONE] M1-X2 | [P1] Comment, Assignment, Share, Tag & Attachment tables + API (gắn M2-T08) | M1-T09 | §4.11 | CRUD + RLS theo (doctype, document_id)
 [TODO] M1-X3 | [P2] Metadata schema versioning & migration drift test (A2) | M1-T01 | §3-A2 | test đối chiếu 100% field metadata có cột tương ứng trong Drizzle schema
 
 ## M2: UI Shell kiểu Linear + Dynamic engine (làm đẹp một lần, dùng cho mọi module)
-M2-T01 | AppShell, Sidebar (thu gọn, ghim), Topbar, PageFade | M0-T05 | §5 | Playwright: điều hướng, thu gọn sidebar, reduced-motion tắt animation
-M2-T02 | CommandPalette ⌘K + ShortcutHelp + bộ phím tắt toàn cục | T01 | §5 | E2E: ⌘K mở, tìm "tạo", G+A điều hướng
-M2-T03 | DataList: nhóm, chip filter, Display options, chọn nhiều, keyset load | T01,M1-T11 | §5 | E2E: lọc, nhóm, sắp xếp, F5 giữ URL (nuqs); 4 trạng thái
-M2-T04 | PeekPanel (Space/Esc) | T03 | §5 | E2E mở/đóng bằng phím, focus trap đúng
-M2-T05 | DocForm từ metadata: layout section/tab, controls cơ bản, dependsOn, khóa theo docstatus | M1-T01 | §4.1,§5 | E2E tạo bản ghi từ metadata mẫu; field khóa khi docstatus=1
-M2-T06 | ChildGrid: sửa tại chỗ, Tab/Enter, dán từ Excel, ảo hóa | T05 | §5 | E2E dán 200 dòng, điều hướng bàn phím, tổng cột hiển thị từ server
-M2-T07 | Link field (autocomplete có quyền), ConfirmDialog, ActionBar theo permissions | T05 | §4.4 | E2E: nút ẩn đúng theo cờ API
-M2-T08 | Timeline/Comment/Attachment panel | M1-T09 | §4.11 | E2E: bình luận, đính kèm, hiện diff audit
-M2-T09 | Auth UI + chọn workspace/company/site | M0-T04 | §4.4 | E2E đăng nhập, đổi site, dữ liệu đổi theo
-M2-T10 | Design audit: 3 màn mẫu đạt checklist §8-Giao diện | T01-T09 | §5 | báo cáo kiểm toán; ảnh chụp Playwright lưu vào docs/screens/
+[DOING] M2-T01 | AppShell, Sidebar (thu gọn, ghim), Topbar, PageFade | M0-T05 | §5 | Playwright: điều hướng, thu gọn sidebar, reduced-motion tắt animation
+[TODO] M2-T02 | CommandPalette ⌘K + ShortcutHelp + bộ phím tắt toàn cục | T01 | §5 | E2E: ⌘K mở, tìm "tạo", G+A điều hướng
+[TODO] M2-T03 | DataList: nhóm, chip filter, Display options, chọn nhiều, keyset load | T01,M1-T11 | §5 | E2E: lọc, nhóm, sắp xếp, F5 giữ URL (nuqs); 4 trạng thái
+[TODO] M2-T04 | PeekPanel (Space/Esc) | T03 | §5 | E2E mở/đóng bằng phím, focus trap đúng
+[TODO] M2-T05 | DocForm từ metadata: layout section/tab, controls cơ bản, dependsOn, khóa theo docstatus | M1-T01 | §4.1,§5 | E2E tạo bản ghi từ metadata mẫu; field khóa khi docstatus=1
+[TODO] M2-T06 | ChildGrid: sửa tại chỗ, Tab/Enter, dán từ Excel, ảo hóa | T05 | §5 | E2E dán 200 dòng, điều hướng bàn phím, tổng cột hiển thị từ server
+[TODO] M2-T07 | Link field (autocomplete có quyền), ConfirmDialog, ActionBar theo permissions | T05 | §4.4 | E2E: nút ẩn đúng theo cờ API
+[TODO] M2-T08 | Timeline/Comment/Attachment panel | M1-T09 | §4.11 | E2E: bình luận, đính kèm, hiện diff audit
+[TODO] M2-T09 | Auth UI + chọn workspace/company/site | M0-T04 | §4.4 | E2E đăng nhập, đổi site, dữ liệu đổi theo
+[TODO] M2-T10 | Design audit: 3 màn mẫu đạt checklist §8-Giao diện | T01-T09 | §5 | báo cáo kiểm toán; ảnh chụp Playwright lưu vào docs/screens/
 Parity checklist M2: saved views, bulk actions, kanban/calendar view (P1), print preview, dark mode (P2).
 
 ## M3: Kế toán nền

@@ -30,3 +30,8 @@ Ghi nhận các Architecture Decision Records (ADR) phát sinh trong quá trình
 - **Bối cảnh:** Trong PostgreSQL 16, toán tử `jsonb ->> text` (`jsonb_object_field_text`) có `proleakproof = false`, nên trên bảng bật `FORCE ROW LEVEL SECURITY` cho role non-superuser (`lass_app`), planner chặn không đẩy biểu thức `(custom ->> 'key')` xuống B-tree expression index và ép Seq Scan.
 - **Quyết định:** Tạo hàm `jsonb_custom_text(doc jsonb, key text) RETURNS text LANGUAGE plpgsql IMMUTABLE PARALLEL SAFE LEAKPROOF` (không dùng `LANGUAGE sql` vì PostgreSQL inline hàm SQL làm mất cờ `LEAKPROOF`) và đánh expression index trên `(tenant_id, doctype, jsonb_custom_text(custom, '<fieldname>'))`.
 - **Hệ quả:** Giữ nguyên bảo mật RLS (trích khóa JSONB chỉ trả text hoặc NULL, không bao giờ ném lỗi rò rỉ dữ liệu) đồng thời cho phép PostgreSQL dùng Index Scan thực sự trên custom field (xác minh bằng `EXPLAIN (FORMAT JSON)`).
+
+## ADR-006: Ảo hóa ChildGrid bằng `@tanstack/react-virtual` và Radix UI primitives cho shadcn/ui (M2)
+- **Bối cảnh:** AGENTS.md §5 yêu cầu ChildGrid ảo hóa khi > 100 dòng và dùng shadcn/ui (new-york, zinc) cùng TanStack Table + Query, react-hook-form + zod, nuqs, cmdk, sonner, framer-motion, date-fns.
+- **Quyết định:** Dùng `@tanstack/react-virtual` (cùng hệ sinh thái TanStack) cho ảo hóa ChildGrid, `@hookform/resolvers` cho kết nối `react-hook-form` + `zod`, và `@radix-ui/react-dialog` cho focus-trap chuẩn WAI-ARIA trong PeekPanel / CommandPalette / ConfirmDialog / ShortcutHelp.
+- **Hệ quả:** Focus trap, bàn phím và hiệu năng > 200 dòng đạt chuẩn accessibility và Linear UX.

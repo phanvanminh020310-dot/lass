@@ -12,11 +12,19 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.0.1",
+    "@lass/meta": "workspace:*",
     "@lass/ui": "workspace:*",
+    "@tanstack/react-query": "^5.76.1",
+    "date-fns": "^4.1.0",
     "lucide-react": "^0.503.0",
     "next": "^15.3.1",
+    "nuqs": "^2.4.3",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-hook-form": "^7.56.3",
+    "sonner": "^2.0.3",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
     "@playwright/test": "^1.52.0",

@@ -177,3 +177,30 @@ export const customFieldDefs = pgTable(
     unique("custom_field_defs_unique").on(table.tenantId, table.doctype, table.fieldname),
   ],
 );
+
+export const documentComments = pgTable("document_comments", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  tenantId: uuid("tenant_id")
+    .notNull()
+    .references(() => tenants.id, { onDelete: "restrict" }),
+  doctype: text("doctype").notNull(),
+  documentId: uuid("document_id").notNull(),
+  authorId: uuid("author_id").notNull(),
+  authorName: text("author_name").notNull(),
+  body: text("body").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const documentAttachments = pgTable("document_attachments", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  tenantId: uuid("tenant_id")
+    .notNull()
+    .references(() => tenants.id, { onDelete: "restrict" }),
+  doctype: text("doctype").notNull(),
+  documentId: uuid("document_id").notNull(),
+  fileName: text("file_name").notNull(),
+  mimeType: text("mime_type").notNull(),
+  sizeBytes: integer("size_bytes").notNull(),
+  uploadedBy: uuid("uploaded_by").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
