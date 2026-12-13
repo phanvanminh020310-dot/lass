@@ -10,11 +10,11 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.seed.json",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.seed.json --noEmit",
     "test": "vitest run",
     "db:migrate": "pnpm build && node dist/migrate-cli.js",
-    "db:seed:dev": "pnpm build && node dist/seed/dev-cli.js"
+    "db:seed:dev": "pnpm build && node dist-seed/seed/dev-cli.js"
   },
   "dependencies": {
     "drizzle-orm": "^0.41.0",

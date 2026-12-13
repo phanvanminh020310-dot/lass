@@ -1,10 +1,14 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Pool } from "pg";
 
 export function getDefaultMigrationsDir(): string {
-  return fileURLToPath(new URL("../migrations", import.meta.url));
+  const direct = fileURLToPath(new URL("../migrations", import.meta.url));
+  if (existsSync(direct)) {
+    return direct;
+  }
+  return fileURLToPath(new URL("../../migrations", import.meta.url));
 }
 
 export async function migrateDatabase(
