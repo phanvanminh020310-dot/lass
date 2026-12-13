@@ -14,8 +14,8 @@ Trạng thái: TODO | DOING | DONE | BLOCKED. Mỗi task ≤6 file. "Spec" trỏ
 [TODO] M0-X2 | [P2] Thêm @next/eslint-plugin-next vào eslint.config.mjs | M0-T05 | §2 | `next build` không còn cảnh báo thiếu Next ESLint plugin
 
 ## M1: Kernel (metadata, lifecycle, naming, quyền, audit)
-[DOING] M1-T01 | Kiểu meta DocTypeDef/DocField + sinh Zod từ metadata | M0 | §4.1 | snapshot 3 DocType mẫu; fast-check: dữ liệu sinh theo Zod luôn qua validate
-[TODO] M1-T02 | Bảng tra chuyển docstatus + hàm `canTransition` | T01 | §4.2 | test từng ô ma trận (action × docstatus)
+[DONE] M1-T01 | Kiểu meta DocTypeDef/DocField + sinh Zod từ metadata | M0 | §4.1 | snapshot 3 DocType mẫu; fast-check: dữ liệu sinh theo Zod luôn qua validate
+[DOING] M1-T02 | Bảng tra chuyển docstatus + hàm `canTransition` | T01 | §4.2 | test từng ô ma trận (action × docstatus)
 [TODO] M1-T03 | Naming counter + parser pattern + cấp số transactional | M0-T03 | §4.3 | T-NAME: 2 luồng × 50 → 100 tên liên tục, không trùng/hổng; rollback trả số
 [TODO] M1-T04 | Lifecycle engine (save/submit/cancel/amend) với hook registry | T02,T03 | §4.2 | test thứ tự hook; amend đặt tên `-1`,`-2`; sửa field khi docstatus=1 bị chặn trừ allowOnSubmit
 [TODO] M1-T05 | Optimistic lock (version) + Idempotency-Key middleware | T04 | §3-A7,A8 | 2 PATCH đồng thời: 1 thành công, 1 CONFLICT; POST lặp cùng key trả cùng kết quả
