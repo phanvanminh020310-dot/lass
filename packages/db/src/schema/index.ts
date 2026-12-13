@@ -25,6 +25,7 @@ export {
   uomConversions,
   uoms,
 } from "./invoicing.js";
+export { bankAccounts, bankTransactions, paymentEntries, paymentLedgerEntry } from "./payments.js";
 export { companies, sites, tenants, users } from "./tenant.js";
 export {
   auditLog,

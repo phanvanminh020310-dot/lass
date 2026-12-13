@@ -28,6 +28,15 @@ export type {
 export { convertUomQty, lookupItemPrice } from "./invoicing/catalog.js";
 export { cancelInvoice, createInvoice, submitInvoice } from "./invoicing/invoice-service.js";
 export type { CreateInvoiceLineInput, CreateInvoiceParams } from "./invoicing/invoice-service.js";
+export { createAndSubmitPayment, getInvoiceOutstanding } from "./payments/payment-service.js";
+export type { SubmitPaymentParams } from "./payments/payment-service.js";
+export {
+  cancelPaymentEntry,
+  getAgingReport,
+  reconcileAdvancePayment,
+  unreconcilePaymentAllocation,
+} from "./payments/reconcile-aging.js";
+export type { AgingReportResult } from "./payments/reconcile-aging.js";
 export { assertValidTenantId, createDb, inTenantTransaction, withTenant } from "./client.js";
 export type { LassDatabase, LassTransaction } from "./client.js";
 export { recordAuditLog } from "./kernel/audit.js";

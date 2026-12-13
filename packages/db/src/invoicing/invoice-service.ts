@@ -16,6 +16,7 @@ import { recordAuditLog } from "../kernel/audit.js";
 import { allocateSeriesName } from "../kernel/naming.js";
 import { companyDefaultAccounts } from "../schema/accounting.js";
 import { invoiceItems, invoices, invoiceTaxes } from "../schema/invoicing.js";
+import { paymentLedgerEntry } from "../schema/payments.js";
 
 export interface CreateInvoiceLineInput {
   readonly itemId?: string | null;
@@ -207,14 +208,51 @@ export async function submitInvoice(
   }
 
   const voucherType = isSales ? "Sales Invoice" : "Purchase Invoice";
-  await postGL(tx, {
+  const fxRate = new MoneyDecimal(inv.exchangeRate);
+  const grandBase = grandAbs.times(fxRate);
+  const netBase = netAbs.times(fxRate);
+
+  // Convert GL entries to company base currency when exchangeRate != 1
+  const scaledGlEntries: GlEntryInput[] = glEntries.map((e) => {
+    const dr = new MoneyDecimal(e.debit ?? "0").times(fxRate);
+    const cr = new MoneyDecimal(e.credit ?? "0").times(fxRate);
+    return {
+      ...e,
+      debit: toDecimalString(dr, 4),
+      credit: toDecimalString(cr, 4),
+      debitInAccountCurrency: e.debit ?? "0",
+      creditInAccountCurrency: e.credit ?? "0",
+      accountCurrency: inv.currency,
+    };
+  });
+
+  if (grandBase.gt(0) && netBase.gte(0)) {
+    await postGL(tx, {
+      tenantId: params.tenantId,
+      companyId: inv.companyId,
+      postingDate: inv.postingDate,
+      voucherType,
+      voucherId: inv.id,
+      entries: scaledGlEntries,
+      companyCurrency: inv.currency,
+    });
+  }
+
+  // Record append-only Payment Ledger Entry (M5-T01)
+  await tx.insert(paymentLedgerEntry).values({
     tenantId: params.tenantId,
     companyId: inv.companyId,
-    postingDate: inv.postingDate,
+    partyType: isSales ? "Customer" : "Supplier",
+    partyId: inv.partyId,
+    accountId: partyAccount,
     voucherType,
     voucherId: inv.id,
-    entries: glEntries,
-    companyCurrency: inv.currency,
+    againstVoucherType: voucherType,
+    againstVoucherId: inv.isReturn && inv.returnAgainstId ? inv.returnAgainstId : inv.id,
+    amount: inv.isReturn ? toDecimalString(grandAbs.neg(), 4) : toDecimalString(grandAbs, 4),
+    currency: inv.currency,
+    dueDate: inv.dueDate,
+    postingDate: inv.postingDate,
   });
 
   if (inv.isReturn && inv.returnAgainstId) {
@@ -266,6 +304,34 @@ export async function cancelInvoice(
 
   const voucherType = inv.invoiceType === "SALES" ? "Sales Invoice" : "Purchase Invoice";
   await reverseGL(tx, { tenantId: params.tenantId, voucherType, voucherId: inv.id });
+
+  const pleRows = await tx
+    .select()
+    .from(paymentLedgerEntry)
+    .where(
+      and(
+        eq(paymentLedgerEntry.voucherType, voucherType),
+        eq(paymentLedgerEntry.voucherId, inv.id),
+      ),
+    );
+  for (const ple of pleRows) {
+    await tx.insert(paymentLedgerEntry).values({
+      tenantId: params.tenantId,
+      companyId: ple.companyId,
+      partyType: ple.partyType,
+      partyId: ple.partyId,
+      accountId: ple.accountId,
+      voucherType: ple.voucherType,
+      voucherId: ple.voucherId,
+      againstVoucherType: ple.againstVoucherType,
+      againstVoucherId: ple.againstVoucherId,
+      amount: toDecimalString(new MoneyDecimal(ple.amount).neg(), 4),
+      currency: ple.currency,
+      dueDate: ple.dueDate,
+      postingDate: ple.postingDate,
+      reversesEntryId: ple.id,
+    });
+  }
 
   const [updated] = await tx
     .update(invoices)

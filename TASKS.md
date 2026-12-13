@@ -63,26 +63,28 @@ Parity checklist M3: opening entry, multi-currency JE, finance book, budget (P2)
 [TODO] M3-X2 | [P2] Finance Book & Budget kiểm soát ngân sách theo Cost Center | M3-T07 | §4.5 | cảnh báo/chặn vượt ngân sách khi postGL
 
 ## M4: Thuế, hóa đơn bán/mua
-[DOING] M4-T01 | Tax engine thuần (§4.6) | M0 | §4.6 | T-TAX-1, T-TAX-2 đúng đến từng xu; property: độc lập thứ tự dòng hàng
-[TODO] M4-T02 | Tax template + Item Tax + withholding (cấu hình) | T01 | | chọn template tự điền dòng thuế
-[TODO] M4-T03 | Item, UoM + conversion, Item Group (ltree), Price List, Item Price | M1 | | chuyển đổi UoM chính xác; giá theo price list + ngày hiệu lực
-[TODO] M4-T04 | Customer, Supplier, Address, Contact | M1 | |
-[TODO] M4-T05 | Sales Invoice DocType + controller (gọi tax engine, server tính totals) | T01,T03,T04,M3 | | submit sinh GL: Dr Receivable / Cr Revenue / Cr Tax = 289.83 theo T-TAX-1
-[TODO] M4-T06 | Purchase Invoice tương tự + GL phía mua | T05 | | GL cân; thuế đầu vào hạch toán đúng
-[TODO] M4-T07 | Credit/Debit note (return) | T05,T06 | | trả hàng đảo đúng, outstanding giảm
-[TODO] M4-T08 | Pricing Rule engine deterministic + explain | T03 | | test ưu tiên, xung đột, trả về lý do áp dụng
-[TODO] M4-T09 | UI: Sales/Purchase Invoice form + list kiểu Linear | M2,T05,T06 | §5 | E2E: tạo hóa đơn nhiều dòng, xem thuế từ server, ghi sổ
+[DONE] M4-T01 | Tax engine thuần (§4.6) | M0 | §4.6 | T-TAX-1, T-TAX-2 đúng đến từng xu; property: độc lập thứ tự dòng hàng
+[DONE] M4-T02 | Tax template + Item Tax + withholding (cấu hình) | T01 | | chọn template tự điền dòng thuế
+[DONE] M4-T03 | Item, UoM + conversion, Item Group (ltree), Price List, Item Price | M1 | | chuyển đổi UoM chính xác; giá theo price list + ngày hiệu lực
+[DONE] M4-T04 | Customer, Supplier, Address, Contact | M1 | |
+[DONE] M4-T05 | Sales Invoice DocType + controller (gọi tax engine, server tính totals) | T01,T03,T04,M3 | | submit sinh GL: Dr Receivable / Cr Revenue / Cr Tax = 289.83 theo T-TAX-1
+[DONE] M4-T06 | Purchase Invoice tương tự + GL phía mua | T05 | | GL cân; thuế đầu vào hạch toán đúng
+[DONE] M4-T07 | Credit/Debit note (return) | T05,T06 | | trả hàng đảo đúng, outstanding giảm
+[DONE] M4-T08 | Pricing Rule engine deterministic + explain | T03 | | test ưu tiên, xung đột, trả về lý do áp dụng
+[DONE] M4-T09 | UI: Sales/Purchase Invoice form + list kiểu Linear | M2,T05,T06 | §5 | E2E: tạo hóa đơn nhiều dòng, xem thuế từ server, ghi sổ
 Parity checklist M4: payment terms, discount (line/total), deferred revenue (P2), dunning (P2), e-invoice hook.
+[TODO] M4-X1 | [P1] Payment Terms schedule & e-invoice webhook adapter | M4-T05 | §4.6 | chia kỳ hạn thanh toán trên hóa đơn & hook xuất hóa đơn điện tử
+[TODO] M4-X2 | [P2] Deferred Revenue/Expense & Dunning nhắc nợ | M4-T05 | §4.6 | phân bổ doanh thu chờ thực hiện và nhắc nợ quá hạn
 
 ## M5: Thanh toán
-M5-T01 | payment_ledger_entry + outstanding | M4 | §4.8 | outstanding = Σ theo against_voucher
-M5-T02 | Thuật toán phân bổ tự động (due_date tăng dần) | T01 | §4.8 | T-PAY-1; property: Σphân bổ ≤ số tiền thanh toán, không vượt outstanding
-M5-T03 | Payment Entry DocType (receive/pay/transfer) + GL | T02,M3 | | submit/cancel cân; cancel mở lại outstanding
-M5-T04 | Advance/unallocated + reconcile/unreconcile | T03 | | tạm ứng phân bổ về sau; unreconcile đảo đúng
-M5-T05 | Chênh lệch tỷ giá khi phân bổ | T03,M3-T01 | | test 1 ví dụ đa tiền tệ có lãi/lỗ tỷ giá
-M5-T06 | Báo cáo AR/AP aging | T01 | | bucket 0-30/31-60/61-90/90+ khớp outstanding
-M5-T07 | Bank Account, Bank Transaction, import sao kê CSV, gợi ý khớp tự động | T03 | | khớp theo số tiền+ngày+tham chiếu; dry-run báo lỗi từng dòng
-M5-T08 | UI Payment Entry + màn phân bổ + aging | M2,T03,T06 | §5 | E2E thanh toán 250 cho 2 hóa đơn như T-PAY-1
+[DOING] M5-T01 | payment_ledger_entry + outstanding | M4 | §4.8 | outstanding = Σ theo against_voucher
+[DOING] M5-T02 | Thuật toán phân bổ tự động (due_date tăng dần) | T01 | §4.8 | T-PAY-1; property: Σphân bổ ≤ số tiền thanh toán, không vượt outstanding
+[TODO] M5-T03 | Payment Entry DocType (receive/pay/transfer) + GL | T02,M3 | | submit/cancel cân; cancel mở lại outstanding
+[TODO] M5-T04 | Advance/unallocated + reconcile/unreconcile | T03 | | tạm ứng phân bổ về sau; unreconcile đảo đúng
+[TODO] M5-T05 | Chênh lệch tỷ giá khi phân bổ | T03,M3-T01 | | test 1 ví dụ đa tiền tệ có lãi/lỗ tỷ giá
+[TODO] M5-T06 | Báo cáo AR/AP aging | T01 | | bucket 0-30/31-60/61-90/90+ khớp outstanding
+[TODO] M5-T07 | Bank Account, Bank Transaction, import sao kê CSV, gợi ý khớp tự động | T03 | | khớp theo số tiền+ngày+tham chiếu; dry-run báo lỗi từng dòng
+[TODO] M5-T08 | UI Payment Entry + màn phân bổ + aging | M2,T03,T06 | §5 | E2E thanh toán 250 cho 2 hóa đơn như T-PAY-1
 
 ## M6: Kho
 M6-T01 | Warehouse (ltree), Bin, SLE schema | M4-T03 | §4.7 | RLS + constraint

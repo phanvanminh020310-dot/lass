@@ -49,6 +49,26 @@ export type {
   RolePermissionRule,
   UserPermissionConstraint,
 } from "./permissions/evaluate.js";
+export {
+  allocatePaymentAutomatically,
+  calculateExchangeGainLoss,
+  classifyAgingBucket,
+} from "./payments/allocation.js";
+export type {
+  AgingBucketKey,
+  AllocationLine,
+  ExchangeGainLossResult,
+  OpenInvoiceForAllocation,
+  PaymentAllocationResult,
+} from "./payments/allocation.js";
+export { parseBankStatementCsv, suggestBankMatches } from "./payments/bank-csv.js";
+export type {
+  BankCsvDryRunResult,
+  BankCsvRowError,
+  MatchCandidate,
+  MatchSuggestion,
+  ParsedBankCsvRow,
+} from "./payments/bank-csv.js";
 export { evaluatePricingRules } from "./pricing/rules.js";
 export type {
   PricingContext,

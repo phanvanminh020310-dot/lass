@@ -3,6 +3,7 @@
 import {
   BookOpen,
   Box,
+  CreditCard,
   FileSpreadsheet,
   FileText,
   FolderTree,
@@ -84,6 +85,13 @@ export function ErpShell({
         label: "Hóa đơn & Thuế",
         href: "/invoicing",
         icon: <FileText className="h-4 w-4" />,
+        group: "Kế toán",
+      },
+      {
+        id: "payments",
+        label: "Thanh toán & Tuổi nợ",
+        href: "/payments",
+        icon: <CreditCard className="h-4 w-4" />,
         group: "Kế toán",
       },
       {

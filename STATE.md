@@ -1,24 +1,21 @@
 # STATE.md
 
 ## Hiện trạng
-- Milestone vừa hoàn tất: **M3: Kế toán nền (9/9 task DONE)**
-- Task kế tiếp: **M4: Thuế, hóa đơn bán/mua (`M4-T01` → `M4-T09`)**
-- Trạng thái CI (`bash scripts/ci.sh`): **XANH** (`pnpm verify` + 5/5 Playwright E2E full-stack)
+- Milestone vừa hoàn tất: **M4: Thuế, hóa đơn bán/mua (9/9 task DONE)**
+- Task kế tiếp: **M5: Thanh toán (`M5-T01` → `M5-T08`)**
+- Trạng thái CI (`bash scripts/ci.sh`): **XANH** (`pnpm verify` + 6/6 Playwright E2E full-stack)
 
-## Báo cáo Kiểm toán Milestone M3 (§9 K1–K6)
-### 1. Đã hoàn thành (9/9 task M3)
-- **M3-T01:** `currencies`, `exchange_rates`, `fiscal_years` với PostgreSQL `EXCLUDE USING gist` (`btree_gist`) chặn kỳ kế toán chồng lấp trên cùng công ty.
-- **M3-T02:** `accounts` (`ltree` + GiST index), `company_default_accounts`, `seedStandardCoa` (21 tài khoản chuẩn), `moveAccountSubtree` cập nhật nguyên nhánh con, chặn xóa tài khoản đã có GL (`LINKED_DOCUMENTS`).
-- **M3-T03:** `gl_entry` partition theo năm (`2025..2028 + default`), CHECK `debit XOR credit`, trigger bất biến chặn `UPDATE`/`DELETE`, `CONSTRAINT TRIGGER ... DEFERRABLE INITIALLY DEFERRED` ép `ΣDr = ΣCr` tại cuối transaction + property test **1000 voucher ngẫu nhiên**.
-- **M3-T04:** `postGL()` + tự động làm tròn `≤ 0.01` vào Round Off (`8119`) và từ chối `≥ 0.02` bằng `UNBALANCED`; `reverseGL()` ghi bút toán đảo + đánh dấu hủy qua bảng phụ `gl_entry_status` (không chạm `gl_entry`).
-- **M3-T05:** `period_locks` chặn ghi vào kỳ khóa (`PERIOD_CLOSED`) + projection `account_balance` (`YYYY-MM`) cập nhật cùng transaction, đối soát khớp 100% `SUM(gl_entry)`.
-- **M3-T06:** `Journal Entry` submittable (`createJournalEntry` / `submitJournalEntry` / `cancelJournalEntry`) tích hợp `postGL`/`reverseGL` & `audit_log`.
-- **M3-T07 & M3-T08:** `cost_centers` (`ltree`), `accounting_dimensions` động lưu trong `gl_entry.dimensions`, báo cáo General Ledger (lọc theo Cost Center & Dimension) & Trial Balance (đọc `account_balance`, `ΣDr = ΣCr`).
-- **M3-T09:** API `/api/v1/accounting/*` + 3 màn UI Linear (`/accounting/coa`, `/accounting/journal-entries`, `/accounting/reports`) + Playwright E2E tạo JE → ghi sổ → xem GL/TB → hủy.
+## Báo cáo Kiểm toán Milestone M4 (§9 K1–K6)
+### 1. Đã hoàn thành (9/9 task M4)
+- **M4-T01:** Tax Engine thuần (`packages/core/src/tax/engine.ts`) chuẩn §4.6 (`ON_NET_TOTAL`, `ON_PREVIOUS_ROW_AMOUNT`, `ON_PREVIOUS_ROW_TOTAL`, `ACTUAL`, inclusive, `DEDUCT`, chiết khấu dòng & tổng, `ROUND_HALF_UP`). Test vector **T-TAX-1 = 289.83**, **T-TAX-2 inclusive = 100.00 + 10.00 = 110.00**, property test **1000 mẫu** (độc lập thứ tự dòng hàng, `Σ phân bổ thuế theo dòng = tổng dòng thuế`).
+- **M4-T02..M4-T04:** Migration `0014_commercial_invoicing.sql` (14 bảng đều bật `ENABLE + FORCE RLS`): `tax_templates`, `uoms`, `uom_conversions`, `item_groups` (`ltree`), `items`, `price_lists`, `item_prices`, `customers`, `suppliers`, `addresses`, `contacts`. Quy đổi UoM chính xác bằng `MoneyDecimal`, tra giá theo `price_list` + ngày hiệu lực.
+- **M4-T05..M4-T07:** `createInvoice` / `submitInvoice` / `cancelInvoice` (Sales & Purchase + Credit/Debit Note): server tính toàn bộ thuế & tổng, submit sinh GL cân đối đúng **T-TAX-1 (`Dr 131 = 289.83 / Cr 511 = 250.50 / Cr 3331 = 39.33`)**, Credit Note đảo GL và giảm `outstanding_amount` hóa đơn gốc trong cùng transaction.
+- **M4-T08:** Pricing Rule engine thuần (`packages/core/src/pricing/rules.ts`) deterministic theo độ ưu tiên + trả danh sách `explanations` chi tiết tiếng Việt.
+- **M4-T09:** API `/api/v1/invoicing/*` (kèm `POST /preview-tax` tính thuế từ server) + UI Linear `/invoicing` + Playwright E2E tạo hóa đơn nhiều dòng, xác minh preview thuế server (`250.50 + 25.05 = 275.55`), ghi sổ GL.
 
 ### 2. Phát sinh kiểm toán (0 P0, 1 P1, 1 P2)
-- `M3-X1` [P1]: Opening Entry, Multi-currency JE & Period Closing Voucher.
-- `M3-X2` [P2]: Finance Book & Budget theo Cost Center.
+- `M4-X1` [P1]: Payment Terms schedule & e-invoice webhook adapter.
+- `M4-X2` [P2]: Deferred Revenue/Expense & Dunning nhắc nợ.
 
 ### 3. Bước kế tiếp
-- Toàn bộ **M0, M1, M2, M3** đã XANH và push lên `origin/main`. Sẵn sàng đi tiếp **M4 (Thuế, hóa đơn bán/mua)** — bắt đầu từ Tax Engine thuần `M4-T01` (T-TAX-1, T-TAX-2) khi anh xác nhận.
+- Toàn bộ **M0 → M4** đã XANH và push lên `origin/main`. Sẵn sàng đi tiếp **M5 (Thanh toán: `payment_ledger_entry`, phân bổ tự động `T-PAY-1`, Payment Entry + GL, tạm ứng/unreconcile, chênh lệch tỷ giá, AR/AP Aging, sao kê ngân hàng CSV, UI + E2E)**.
