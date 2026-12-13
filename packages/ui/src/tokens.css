@@ -1,0 +1,71 @@
+:root {
+  --bg: #ffffff;
+  --surface-subtle: #fafafb;
+  --sidebar: #f7f7f8;
+  --border: #ececee;
+  --border-strong: #dcdce0;
+  --text: #1b1b1f;
+  --text-muted: #6b6f76;
+  --accent: #5e6ad2;
+  --accent-hover: #4f5bc2;
+  --accent-soft: #eef0ff;
+  --success: #1f9d55;
+  --warning: #b7791f;
+  --danger: #d64545;
+
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  --row-height: 36px;
+  --row-height-compact: 28px;
+  --topbar-height: 48px;
+  --sidebar-width: 232px;
+  --sidebar-width-collapsed: 56px;
+
+  /* shadcn/ui new-york zinc semantic mapping */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--bg);
+  --card-foreground: var(--text);
+  --popover: var(--bg);
+  --popover-foreground: var(--text);
+  --primary: var(--accent);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface-subtle);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-subtle);
+  --muted-foreground: var(--text-muted);
+  --destructive: var(--danger);
+  --destructive-foreground: #ffffff;
+  --input: var(--border-strong);
+  --ring: var(--accent);
+  --radius: var(--radius-control);
+}
+
+.dark {
+  --bg: #111114;
+  --surface-subtle: #18181d;
+  --sidebar: #141418;
+  --border: #26262e;
+  --border-strong: #34343f;
+  --text: #f3f3f6;
+  --text-muted: #9a9da6;
+  --accent: #6e79e0;
+  --accent-hover: #7f89ea;
+  --accent-soft: #1f2240;
+  --success: #34c773;
+  --warning: #e0a03a;
+  --danger: #e86161;
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.45;
+  font-feature-settings: "cv11", "ss03";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

@@ -1,0 +1,15 @@
+export const LINEAR_TOKENS = {
+  bg: "#FFFFFF",
+  surfaceSubtle: "#FAFAFB",
+  sidebar: "#F7F7F8",
+  border: "#ECECEE",
+  borderStrong: "#DCDCE0",
+  text: "#1B1B1F",
+  textMuted: "#6B6F76",
+  accent: "#5E6AD2",
+  accentHover: "#4F5BC2",
+  accentSoft: "#EEF0FF",
+  success: "#1F9D55",
+  warning: "#B7791F",
+  danger: "#D64545",
+} as const;

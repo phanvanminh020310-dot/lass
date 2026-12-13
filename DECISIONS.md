@@ -15,3 +15,8 @@ Ghi nhận các Architecture Decision Records (ADR) phát sinh trong quá trình
   - Dùng `pg` (+ `@types/pg`) làm Postgres driver chính thức cho `drizzle-orm/node-postgres` và `packages/testkit` (tương thích hoàn toàn với `pg-boss` ở M1-T12).
   - Dùng `jose` (chuẩn WebCrypto, zero-dependency, ESM chuẩn) cho JWT ở `apps/api` (M0-T04).
 - **Hệ quả:** Nhất quán driver giữa Drizzle, testkit và pg-boss; ít dependency thừa.
+
+## ADR-003: Thư viện nền của shadcn/ui và Tailwind CSS v3.4 (M0-T05)
+- **Bối cảnh:** AGENTS.md §2 yêu cầu `packages/ui` dùng `shadcn/ui (new-york, zinc)` + Tailwind + `lucide-react` cùng Next.js 15.
+- **Quyết định:** Cài các peer/core helper chuẩn của shadcn/ui (`@radix-ui/react-slot`, `class-variance-authority`, `clsx`, `tailwind-merge`) trong `packages/ui` và `tailwindcss@3.4` + `postcss` + `autoprefixer` trong `apps/web`.
+- **Hệ quả:** Tương thích ổn định giữa monorepo workspace `packages/ui` và Next.js 15 App Router.
