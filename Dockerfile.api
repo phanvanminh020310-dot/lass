@@ -1,0 +1,28 @@
+FROM node:22-alpine AS base
+RUN corepack enable && corepack prepare pnpm@10.28.0 --activate
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json tsconfig.base.json ./
+COPY packages/core/package.json packages/core/package.json
+COPY packages/db/package.json packages/db/package.json
+COPY packages/meta/package.json packages/meta/package.json
+COPY apps/api/package.json apps/api/package.json
+
+RUN pnpm install --frozen-lockfile --filter @lass/api...
+
+COPY packages/core packages/core
+COPY packages/db packages/db
+COPY packages/meta packages/meta
+COPY apps/api apps/api
+
+RUN pnpm --filter @lass/core build \
+ && pnpm --filter @lass/meta build \
+ && pnpm --filter @lass/db build \
+ && pnpm --filter @lass/api build
+
+ENV NODE_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=4200
+EXPOSE 4200
+
+CMD ["sh", "-c", "node packages/db/dist/migrate-cli.js && (NODE_ENV=development node packages/db/dist-seed/seed/dev-cli.js || true) && exec node apps/api/dist/server.js"]

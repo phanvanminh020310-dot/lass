@@ -1,0 +1,28 @@
+FROM node:22-alpine AS base
+RUN corepack enable && corepack prepare pnpm@10.28.0 --activate
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json tsconfig.base.json ./
+COPY packages/meta/package.json packages/meta/package.json
+COPY packages/ui/package.json packages/ui/package.json
+COPY apps/web/package.json apps/web/package.json
+
+RUN pnpm install --frozen-lockfile --filter @lass/web...
+
+COPY packages/meta packages/meta
+COPY packages/ui packages/ui
+COPY apps/web apps/web
+
+ARG API_INTERNAL_URL=http://api:4200
+ENV API_INTERNAL_URL=${API_INTERNAL_URL}
+ENV NEXT_TELEMETRY_DISABLED=1
+
+RUN pnpm --filter @lass/meta build \
+ && pnpm --filter @lass/ui build \
+ && pnpm --filter @lass/web build
+
+ENV NODE_ENV=production
+EXPOSE 3000
+
+WORKDIR /app/apps/web
+CMD ["pnpm", "exec", "next", "start", "-H", "0.0.0.0", "-p", "3000"]
